@@ -1,5 +1,22 @@
 # unpsy-web
 
+## v0.7.13
+
+[compare changes](https://github.com/Algostract/unpsy-web/compare/v0.7.12...v0.7.13)
+
+### 🚀 Enhancements
+
+- Add tauri app, auth and reports ui, and tooling overhaul ([c92d93f](https://github.com/Algostract/unpsy-web/commit/c92d93f))
+- **auth:** Add email otp sign-in ([22329ca](https://github.com/Algostract/unpsy-web/commit/22329ca))
+
+### 🏡 Chore
+
+- Refresh icons and preview assets, update docs and rules ([895953e](https://github.com/Algostract/unpsy-web/commit/895953e))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.7.12
 
 [compare changes](https://github.com/Algostract/unpsy-web/compare/v0.7.11...v0.7.12)
