@@ -1,6 +1,6 @@
 {
   "name": "unpsy-web",
-  "version": "0.7.12",
+  "version": "0.7.13",
   "private": true,
   "description": "A psychoanalytical web tool for diverse assessments and automatic analysis. A built-in scanner is coming soon",
   "license": "LGPL-3.0-or-later",
