@@ -1,0 +1,23 @@
+$kind: http-request
+name: Request Sign In Code
+method: POST
+url: '{{base_url}}/api/auth/otp'
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "alex@example.test"
+    }
+order: 11000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is one of 200, 429, 503", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 429, 503]);
+      });

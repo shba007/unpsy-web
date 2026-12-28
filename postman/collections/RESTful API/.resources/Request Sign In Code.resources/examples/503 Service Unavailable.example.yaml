@@ -1,0 +1,33 @@
+$kind: http-example
+name: 503 Service Unavailable
+request:
+  method: POST
+  url: '{{base_url}}/api/auth/otp'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "alex@example.test"
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/auth/otp",
+        "statusCode": 503,
+        "statusMessage": "Service Unavailable",
+        "message": "Email sign-in is not set up"
+      }
+order: 5000

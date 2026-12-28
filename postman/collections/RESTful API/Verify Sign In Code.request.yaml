@@ -1,0 +1,24 @@
+$kind: http-request
+name: Verify Sign In Code
+method: POST
+url: '{{base_url}}/api/auth/verify'
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "alex@example.test",
+      "code": "A7K2P9"
+    }
+order: 12000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is one of 200, 401", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401]);
+      });

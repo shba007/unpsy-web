@@ -1,0 +1,33 @@
+$kind: http-example
+name: 400 Bad Request
+request:
+  method: POST
+  url: '{{base_url}}/api/auth/otp'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "alex@example.test"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/auth/otp",
+        "statusCode": 400,
+        "statusMessage": "Bad Request",
+        "message": "email: Please enter a valid email address"
+      }
+order: 2000

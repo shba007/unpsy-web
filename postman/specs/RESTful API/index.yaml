@@ -17,7 +17,7 @@ tags:
   - name: Sitemap
     description: Dynamic sitemap entries.
   - name: Auth
-    description: Google sign-in.
+    description: Google and email sign-in.
   - name: Report
     description: Saved scale reports.
   - name: Scale
@@ -816,6 +816,189 @@ paths:
                     statusCode: 500
                     statusMessage: Report is incomplete
                     message: Report is incomplete
+  /api/auth/otp:
+    post:
+      operationId: requestSignInCode
+      summary: Request Sign In Code
+      description: Emails a 6-character code and a magic link, valid for 10 minutes.
+      tags:
+        - Auth
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+            examples:
+              requestSignInCode:
+                summary: Request Sign In Code
+                value:
+                  email: alex@example.test
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                badRequest:
+                  summary: Bad Request
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/otp
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'email: Please enter a valid email address'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                tooManyRequests:
+                  summary: Too Many Requests
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/otp
+                    statusCode: 429
+                    statusMessage: Too Many Requests
+                    message: Please wait a minute before asking for another code
+        '502':
+          description: Bad Gateway
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                badGateway:
+                  summary: Bad Gateway
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/otp
+                    statusCode: 502
+                    statusMessage: Bad Gateway
+                    message: The email could not be sent
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                serviceUnavailable:
+                  summary: Service Unavailable
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/otp
+                    statusCode: 503
+                    statusMessage: Service Unavailable
+                    message: Email sign-in is not set up
+  /api/auth/verify:
+    post:
+      operationId: verifySignInCode
+      summary: Verify Sign In Code
+      description: Signs in with either an email and code, or the token from the magic link.
+      tags:
+        - Auth
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                code:
+                  type: string
+                  pattern: ^[A-Za-z0-9]{6}$
+                token:
+                  type: string
+            examples:
+              verifySignInCode:
+                summary: Verify Sign In Code
+                value:
+                  email: alex@example.test
+                  code: 'A7K2P9'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                badRequest:
+                  summary: Bad Request
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/verify
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid input
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/verify
+                    statusCode: 401
+                    statusMessage: Unauthorized
+                    message: That code or link is wrong or has expired
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/auth/verify
+                    statusCode: 500
+                    statusMessage: Internal Server Error
+                    message: Server Error
 components:
   securitySchemes:
     session:

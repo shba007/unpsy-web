@@ -1,0 +1,34 @@
+$kind: http-example
+name: 401 Unauthorized
+request:
+  method: POST
+  url: '{{base_url}}/api/auth/verify'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "alex@example.test",
+        "code": "A7K2P9"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/auth/verify",
+        "statusCode": 401,
+        "statusMessage": "Unauthorized",
+        "message": "That code or link is wrong or has expired"
+      }
+order: 3000

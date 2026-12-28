@@ -50,6 +50,7 @@ export default defineNuxtConfig({
     '@vite-pwa/nuxt',
     '@vueuse/nuxt',
     'nuxt-auth-utils',
+    'nuxt-email-renderer',
   ],
   nitro: {
     compressPublicAssets: { gzip: true, brotli: false },
@@ -83,6 +84,13 @@ export default defineNuxtConfig({
     },
     private: {
       notionDbId: '',
+    },
+    mail: {
+      host: '',
+      port: '587',
+      user: '',
+      password: '',
+      from: '',
     },
   },
   app: {

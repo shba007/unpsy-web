@@ -1,0 +1,33 @@
+$kind: http-example
+name: 429 Too Many Requests
+request:
+  method: POST
+  url: '{{base_url}}/api/auth/otp'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "alex@example.test"
+      }
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/auth/otp",
+        "statusCode": 429,
+        "statusMessage": "Too Many Requests",
+        "message": "Please wait a minute before asking for another code"
+      }
+order: 3000

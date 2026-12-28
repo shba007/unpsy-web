@@ -203,6 +203,66 @@ const server = http.createServer((req, res) => {
     return res.end(JSON.stringify({"id":"2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","scale":"EPQ-R","createdAt":"2026-12-24T08:50:00.000Z","answered":90,"scores":[{"name":"psychoticism","value":12},{"name":"lie-scale","value":11}]}));
   }
 
+  // @endpoint POST /api/auth/otp
+  if (req.method === 'POST' && pathname === '/api/auth/otp') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Bad Request" — when x-mock-response-code: 400
+    if (requestedStatusCode === '400') {
+      res.writeHead(400, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":400,"statusMessage":"Bad Request","message":"email: Please enter a valid email address"}));
+    }
+
+    // "Too Many Requests" — when x-mock-response-code: 429
+    if (requestedStatusCode === '429') {
+      res.writeHead(429, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":429,"statusMessage":"Too Many Requests","message":"Please wait a minute before asking for another code"}));
+    }
+
+    // "Bad Gateway" — when x-mock-response-code: 502
+    if (requestedStatusCode === '502') {
+      res.writeHead(502, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":502,"statusMessage":"Bad Gateway","message":"The email could not be sent"}));
+    }
+
+    // "Service Unavailable" — when x-mock-response-code: 503
+    if (requestedStatusCode === '503') {
+      res.writeHead(503, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":503,"statusMessage":"Service Unavailable","message":"Email sign-in is not set up"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"OK"}));
+  }
+
+  // @endpoint POST /api/auth/verify
+  if (req.method === 'POST' && pathname === '/api/auth/verify') {
+    const requestedStatusCode = req.headers['x-mock-response-code'];
+
+    // "Bad Request" — when x-mock-response-code: 400
+    if (requestedStatusCode === '400') {
+      res.writeHead(400, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":400,"statusMessage":"Bad Request","message":"Invalid input"}));
+    }
+
+    // "Unauthorized" — when x-mock-response-code: 401
+    if (requestedStatusCode === '401') {
+      res.writeHead(401, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":401,"statusMessage":"Unauthorized","message":"That code or link is wrong or has expired"}));
+    }
+
+    // "Internal Server Error" — when x-mock-response-code: 500
+    if (requestedStatusCode === '500') {
+      res.writeHead(500, {"Content-Type":"application/json"});
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":500,"statusMessage":"Internal Server Error","message":"Server Error"}));
+    }
+
+    // "OK" — default
+    res.writeHead(200, {"Content-Type":"application/json"});
+    return res.end(JSON.stringify({"status":"OK"}));
+  }
+
   // @endpoint GET /auth/google
   if (req.method === 'GET' && pathname === '/auth/google') {
     res.writeHead(302, {"Location":"https://accounts.google.com/o/oauth2/v2/auth?client_id=example-client-id","Content-Type":"text/plain"});

@@ -40,6 +40,22 @@ export const feedbackSchema = z.object({
   suggestion: z.string().max(2000),
 })
 
+export const emailSchema = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email('Please enter a valid email address')),
+})
+
+export const emailVerifySchema = z.union([
+  z.object({
+    email: emailSchema.shape.email,
+    code: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z0-9]{6}$/, 'Enter the 6-character code'),
+  }),
+  z.object({ token: z.string().min(20).max(100) }),
+])
+
 export type NotionDB = Record<'user' | 'feedback' | 'report', string>
 
 export interface NotionReport {

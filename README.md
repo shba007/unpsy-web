@@ -130,6 +130,11 @@ Copy `.env.example` to `.env` and fill it in.
 | `NUXT_OAUTH_GOOGLE_CLIENT_SECRET`         |   Yes    | Google OAuth client secret                 |
 | `NUXT_OAUTH_GOOGLE_REDIRECT_URL`          |   Yes    | Authorized redirect URL                    |
 | `NOTION_API_KEY`                          |   Yes    | Notion integration token                   |
+| `NUXT_MAIL_HOST`                          |    No    | SMTP server, for email sign-in             |
+| `NUXT_MAIL_PORT`                          |    No    | SMTP port, 587 or 465, for email sign-in   |
+| `NUXT_MAIL_USER`                          |    No    | SMTP username, for email sign-in           |
+| `NUXT_MAIL_PASSWORD`                      |    No    | SMTP password, for email sign-in           |
+| `NUXT_MAIL_FROM`                          |    No    | Sender address, for email sign-in          |
 | `NUXT_PRIVATE_NOTION_DB_ID`               |   Yes    | Data source IDs for user, feedback, report |
 | `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | Optional | Google Analytics measurement ID            |
 
