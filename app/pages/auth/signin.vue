@@ -92,7 +92,7 @@ onMounted(() => {
         </form>
         <p class="text-sm text-muted">or</p>
         <NuxtLink to="/auth/google" external class="btn-glass">
-          <NuxtIcon name="local:google" class="text-2xl" />
+          <NuxtIcon name="local:google" class="text-2xl" aria-hidden="true" />
           Continue with Google
         </NuxtLink>
       </template>

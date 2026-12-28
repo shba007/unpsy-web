@@ -27,13 +27,13 @@ const socials = [
       <div class="flex flex-wrap items-center gap-2">
         <span>Need help?</span>
         <a v-for="{ method, label, href, icon } in contacts" :key="method" :href="href" target="_blank" rel="noopener" class="btn-glass" @click="gaProxy.gtag('event', 'contact', { method })">
-          <NuxtIcon :name="`local:${icon ?? method}`" class="text-base" />
+          <NuxtIcon :name="`local:${icon ?? method}`" class="text-base" aria-hidden="true" />
           {{ label }}
         </a>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a v-for="{ label, icon, href } in socials" :key="label" :href="href" :aria-label="label" target="_blank" rel="noopener" class="hover:text-accent">
-          <NuxtIcon :name="`local:${icon}`" class="text-2xl" />
+          <NuxtIcon :name="`local:${icon}`" class="text-2xl" aria-hidden="true" />
         </a>
         <a href="https://shirsendu-bairagi.dev" target="_blank" rel="noopener" class="hover:text-accent">© 2020–{{ new Date().getFullYear() }} Shirsendu Bairagi</a>
       </div>

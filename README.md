@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Algostract/unpsy-web/releases"><img src="https://img.shields.io/github/v/release/Algostract/unpsy-web?style=flat-square&color=1E7F77" alt="GitHub Release" /></a>
+  <a href="https://github.com/Algostract/unpsy-web/releases"><img src="https://img.shields.io/github/v/release/Algostract/unpsy-web?style=flat-square&color=37B1A7" alt="GitHub Release" /></a>
   <a href="https://github.com/Algostract/unpsy-web/actions/workflows/integrate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Algostract/unpsy-web/integrate.yml?style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="https://github.com/Algostract/unpsy-web/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/Algostract/unpsy-web/deploy.yml?style=flat-square&label=CD" alt="CD Status" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-LGPL--3.0-1E7F77?style=flat-square" alt="License: LGPL-3.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-LGPL--3.0-37B1A7?style=flat-square" alt="License: LGPL-3.0" /></a>
 </p>
 
 <p align="center">
@@ -27,12 +27,16 @@
 
 **Unpsy** is a tool for psychologists. Key in the answers from a paper sheet, get every subscale scored, and print the result. It is built with Nuxt 4 and Tauri 2, runs on the web, desktop, and Android, and stores users and reports in Notion.
 
+<p align="center">
+  <img src="./public/preview/demo.gif" alt="UnPsy demo: landing page, scale list and answer entry" width="800" />
+</p>
+
 ### Features
 
 - **11 Scales**: EPQ, EPQ-R, JTCI, MACI, MCMI-3, MMPI-RF, MPQ, TCI, SCL-90R, DSMD-A, and DSMD-C.
 - **Keyboard Entry**: Type a whole answer sheet without the mouse, with missing items highlighted.
 - **Automatic Scoring**: Subscale scores on screen and ready to print, each saved as a report.
-- **Google Sign-In**: With an optional profile that can be filled in later.
+- **Email and Google Sign-In**: A one-time code or magic link by email, or Google, with a profile that can be filled in later.
 - **Reports**: Every scored scale is kept, ready to view and print again.
 - **Dark theme**: One calm dark theme, with printed reports on white paper.
 - **Coming Soon**: Report management, patient history, and a built-in scanner are planned, not yet available.
@@ -76,12 +80,16 @@
 | :---------------------- | :----: | :------: | :---------------------------------- |
 | `/api/health`           | `GET`  |  Public  | Status and build information        |
 | `/auth/google`          | `GET`  |  Public  | Google sign-in and session          |
+| `/api/auth/otp`         | `POST` |  Public  | Emails a sign-in code and link      |
+| `/api/auth/verify`      | `POST` |  Public  | Verifies the code or link           |
+| `/api/report`           | `GET`  | Required | Lists saved reports                 |
+| `/api/report/{id}`      | `GET`  | Required | Reads one report                    |
 | `/api/scale`            | `GET`  |  Public  | Scale catalogue from `scales.yml`   |
 | `/api/scale`            | `POST` | Required | Scores answers and saves the report |
 | `/api/user`             | `GET`  | Required | Reads the profile                   |
 | `/api/user`             | `POST` | Required | Updates the profile                 |
 | `/api/feedback`         | `POST` | Required | Saves feedback                      |
-| `/api/**sitemap**/urls` | `GET`  |  Public  | Dynamic sitemap entries             |
+| `/api/__sitemap__/urls` | `GET`  |  Public  | Dynamic sitemap entries             |
 | `/mcp`                  | `POST` |  Public  | MCP server (`list-scales`)          |
 
 The Postman workspace is in `postman/`; see [`WORKSPACE-README.md`](./postman/documents/WORKSPACE-README.md).
@@ -140,7 +148,7 @@ Copy `.env.example` to `.env` and fill it in.
 
 ```bash
 docker compose up -d --build
-curl http://localhost:4000/api/health
+curl http://localhost:3000/api/health
 ```
 
 For production, export `.env` and run `docker stack deploy -c docker-compose.prod.yml unpsy`.

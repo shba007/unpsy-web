@@ -26,7 +26,7 @@ response:
     content: |-
       {
         "error": true,
-        "url": "http://localhost:4000/api/auth/verify",
+        "url": "http://localhost:3000/api/auth/verify",
         "statusCode": 401,
         "statusMessage": "Unauthorized",
         "message": "That code or link is wrong or has expired"

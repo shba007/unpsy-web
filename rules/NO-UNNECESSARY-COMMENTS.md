@@ -10,6 +10,15 @@ A strict guideline to keep code, config, and workflow files clean and self-docum
 
 ---
 
+## Exceptions
+
+Leave every comment in these folders as it is, including commented-out code and section headings:
+
+- `server/utils/scale/type/`
+- `test/fixtures/`
+
+---
+
 ## Remove (Unnecessary Comments)
 
 - Restating the obvious or describing _what_ the next line does (`// increment counter`, `# Expose port`).

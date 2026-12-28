@@ -32,7 +32,7 @@ const printReport = () => window.print()
         </p>
         <div class="h-2 rounded-full bg-accent print:hidden" role="presentation" />
       </div>
-      <button type="button" class="btn-primary print:hidden" @click="printReport"><NuxtIcon name="local:print" class="text-base" />Print</button>
+      <button type="button" class="btn-primary print:hidden" @click="printReport"><NuxtIcon name="local:print" class="text-base" aria-hidden="true" />Print</button>
     </header>
 
     <AppScoreList :scores="report.scores" :title="scale?.title ?? report.scale" />

@@ -78,7 +78,7 @@ async function onSubmit() {
     </form>
 
     <button type="button" class="btn-glass self-start" @click="signOut">
-      <NuxtIcon name="local:logout" class="text-base" />
+      <NuxtIcon name="local:logout" class="text-base" aria-hidden="true" />
       Sign out
     </button>
   </div>

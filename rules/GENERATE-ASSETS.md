@@ -5,7 +5,7 @@ A reusable rule and workflow for generating consistent brand icons, high-resolut
 > **How to Apply This Rule (Required)**
 >
 > - **Adapt to the target repo's actual UI, branding, and URL** (Unpsy teal tokens from `rules/UI-ICONS.md`, never real patient or client data).
-> - **Source of truth:** Start from one clean square vector logo (`public/logo.svg`, `viewBox="0 0 128 128"` or larger) and keep `app/assets/icons/logo.svg` identical to it.
+> - **Source of truth:** Start from one clean square vector logo (`public/logo.svg`, `viewBox="0 0 128 128"` or larger) and keep `app/assets/icons/logo.svg` the same shape in `currentColor`.
 > - **Required output files under `public/preview/`:**
 >   - `landscape-1.png`, `landscape-2.png`, `landscape-3.png` (**`2560×1280`**)
 >   - `portrait-1.png`, `portrait-2.png`, `portrait-3.png` (**`1280×2560`**)
@@ -19,7 +19,7 @@ A reusable rule and workflow for generating consistent brand icons, high-resolut
 
 1. **Create or update the canonical SVG logo:**
    - Place the square vector logo at `public/logo.svg`.
-   - Copy the exact same file to `app/assets/icons/logo.svg` (used by `@nuxt/icon` local collection and PWA install prompt).
+   - Keep the same paths, filled with `currentColor`, in `app/assets/icons/logo.svg` (used by `@nuxt/icon` local collection and PWA install prompt).
 
 2. **Generate all Tauri desktop, iOS, and Android icons (if `src-tauri/` exists):**
 
@@ -55,9 +55,9 @@ Use `deviceScaleFactor: 2` for crisp retina screenshots:
 
 | Orientation     | Final Size  | Playwright Viewport | `deviceScaleFactor` | Output Files                              |
 | :-------------- | :---------: | :-----------------: | :-----------------: | :---------------------------------------- |
-| **Landscape**   | `2560×1280` |     `1280×640`      |         `2`         | `public/preview/landscape-{1,2,3}.png`    |
+| **Landscape**   | `2560×1280` |     `1600×800`      |        `1.6`        | `public/preview/landscape-{1,2,3}.png`    |
 | **Portrait**    | `1280×2560` |     `640×1280`      |         `2`         | `public/preview/portrait-{1,2,3}.png`     |
-| **Demo frames** | `1280×640`  |     `1280×640`      |         `1`         | `<scratch>/demo_frames/frame-{1,2,3}.png` |
+| **Demo frames** | `1600×800`  |     `1600×800`      |         `1`         | `<scratch>/demo_frames/frame-{1,2,3}.png` |
 
 ### What Each Screenshot Should Show
 
@@ -80,7 +80,7 @@ Use `deviceScaleFactor: 2` for crisp retina screenshots:
 
 ## 3. Generating the Animated Demo GIF (`public/preview/demo.gif`)
 
-Encode the 3 `1280×640` frames into a smooth, compact GIF with **`ffmpeg`** using `xfade` transitions and a two-pass palette (`palettegen` + `paletteuse`):
+Encode the 3 `1600×800` frames into a smooth, compact GIF with **`ffmpeg`** using `xfade` transitions and a two-pass palette (`palettegen` + `paletteuse`):
 
 ```bash
 ffmpeg -y -loglevel error \
@@ -122,7 +122,7 @@ Also point `og:image` and `twitter:image` (in `index.html` or `app/pages/index.v
 
 ## Verification Checklist
 
-- [ ] `public/logo.svg` and `app/assets/icons/logo.svg` match the current brand mark.
+- [ ] `public/logo.svg` and `app/assets/icons/logo.svg` show the same brand mark.
 - [ ] All `src-tauri/icons/*` and Android mipmaps are regenerated (if `src-tauri/` exists).
 - [ ] `public/preview/` contains exactly `landscape-{1,2,3}.png` (`2560×1280`), `portrait-{1,2,3}.png` (`1280×2560`), and `demo.gif` (`960×480`).
 - [ ] Visually inspect at least `landscape-2.png` and `landscape-3.png` to confirm text contrast, spacing, and no clipping/stale UI.

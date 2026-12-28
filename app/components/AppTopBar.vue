@@ -39,7 +39,7 @@ const initials = computed(() =>
         :aria-label="label"
         :title="label"
         :aria-current="active ? 'page' : undefined">
-        <NuxtIcon :name="`local:${icon}`" class="text-2xl" />
+        <NuxtIcon :name="`local:${icon}`" class="text-2xl" aria-hidden="true" />
       </NuxtLink>
     </nav>
 

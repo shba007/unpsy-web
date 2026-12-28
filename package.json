@@ -24,7 +24,7 @@
     "start": "node --env-file=.env.prod .output/server/index.mjs",
     "clean": "nuxt cleanup && (cd src-tauri && cargo clean)",
     "docker:build": "docker build --build-arg VERSION=dev --build-arg BUILD_TIME=now -t unpsy:dev .",
-    "docker:start": "docker run --detach --name unpsy-dev --env-file .env.prod -p 4000:3000 unpsy:dev",
+    "docker:start": "docker run --detach --name unpsy-dev --env-file .env.prod -p 3000:3000 unpsy:dev",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",

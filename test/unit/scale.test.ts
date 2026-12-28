@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { parseYAML } from 'confbox'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { BinaryCalculate, PentanaryCalculate } from '../../server/utils/scale'
 import { scaleNames, type Scale } from '../../shared/types'
 import findResponseError from '../../shared/utils/find-response-error'

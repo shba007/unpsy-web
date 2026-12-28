@@ -1,4 +1,3 @@
-# Nuxt dev/build outputs
 .cache
 .data
 .nuxt
@@ -6,31 +5,24 @@
 .output
 dist
 
-# Node dependencies
 node_modules
 
-# Logs
 logs
 *.log
 
-# Misc
 .DS_Store
 .fleet
 .idea
 
-# Env files
 .env
 .env.*
 !.env.example
 !.env.native
 
-# Database files
 *.db
 *.db-*
 
-# Postman Dataset Engine
 postman/datasets/**/.resources/**/*.db
 
 
-# Previous implementations, kept for reference
 temp

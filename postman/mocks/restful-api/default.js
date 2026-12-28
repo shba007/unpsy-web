@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":500,"statusMessage":"Internal Server Error","message":"Scale catalogue is unavailable"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":500,"statusMessage":"Internal Server Error","message":"Scale catalogue is unavailable"}));
     }
 
     // "OK" — default
@@ -42,31 +42,31 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":400,"statusMessage":"Bad Request","message":"scale: Unknown scale"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":400,"statusMessage":"Bad Request","message":"scale: Unknown scale"}));
     }
 
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Payment Required" — when x-mock-response-code: 402
     if (requestedStatusCode === '402') {
       res.writeHead(402, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":402,"statusMessage":"Inactive Account","message":"Inactive Account"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":402,"statusMessage":"Inactive Account","message":"Inactive Account"}));
     }
 
     // "Not Found" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
       res.writeHead(404, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":404,"statusMessage":"Scale not found","message":"Scale not found"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":404,"statusMessage":"Scale not found","message":"Scale not found"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/scale","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/scale","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
     }
 
     // "OK" — default
@@ -81,13 +81,13 @@ const server = http.createServer((req, res) => {
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/user","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/user","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/user","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/user","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
     }
 
     // "OK" — default
@@ -102,19 +102,19 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/user","statusCode":400,"statusMessage":"Bad Request","message":"name: Please enter your full name"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/user","statusCode":400,"statusMessage":"Bad Request","message":"name: Please enter your full name"}));
     }
 
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/user","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/user","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/user","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/user","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
     }
 
     // "OK" — default
@@ -129,19 +129,19 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/feedback","statusCode":400,"statusMessage":"Bad Request","message":"helpful: Invalid input: expected boolean, received undefined"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/feedback","statusCode":400,"statusMessage":"Bad Request","message":"helpful: Invalid input: expected boolean, received undefined"}));
     }
 
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/feedback","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/feedback","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/feedback","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/feedback","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
     }
 
     // "OK" — default
@@ -156,19 +156,19 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report?cursor=abc","statusCode":400,"statusMessage":"Bad Request","message":"Unknown page"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report?cursor=abc","statusCode":400,"statusMessage":"Bad Request","message":"Unknown page"}));
     }
 
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report","statusCode":500,"statusMessage":"Server Error","message":"Server Error"}));
     }
 
     // "OK" — default
@@ -183,19 +183,19 @@ const server = http.createServer((req, res) => {
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":401,"statusMessage":"Server Error","message":"Unauthorized"}));
     }
 
     // "Not Found" — when x-mock-response-code: 404
     if (requestedStatusCode === '404') {
       res.writeHead(404, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":404,"statusMessage":"Report not found","message":"Report not found"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":404,"statusMessage":"Report not found","message":"Report not found"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":500,"statusMessage":"Report is incomplete","message":"Report is incomplete"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11","statusCode":500,"statusMessage":"Report is incomplete","message":"Report is incomplete"}));
     }
 
     // "OK" — default
@@ -210,25 +210,25 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":400,"statusMessage":"Bad Request","message":"email: Please enter a valid email address"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/otp","statusCode":400,"statusMessage":"Bad Request","message":"email: Please enter a valid email address"}));
     }
 
     // "Too Many Requests" — when x-mock-response-code: 429
     if (requestedStatusCode === '429') {
       res.writeHead(429, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":429,"statusMessage":"Too Many Requests","message":"Please wait a minute before asking for another code"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/otp","statusCode":429,"statusMessage":"Too Many Requests","message":"Please wait a minute before asking for another code"}));
     }
 
     // "Bad Gateway" — when x-mock-response-code: 502
     if (requestedStatusCode === '502') {
       res.writeHead(502, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":502,"statusMessage":"Bad Gateway","message":"The email could not be sent"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/otp","statusCode":502,"statusMessage":"Bad Gateway","message":"The email could not be sent"}));
     }
 
     // "Service Unavailable" — when x-mock-response-code: 503
     if (requestedStatusCode === '503') {
       res.writeHead(503, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/otp","statusCode":503,"statusMessage":"Service Unavailable","message":"Email sign-in is not set up"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/otp","statusCode":503,"statusMessage":"Service Unavailable","message":"Email sign-in is not set up"}));
     }
 
     // "OK" — default
@@ -243,19 +243,19 @@ const server = http.createServer((req, res) => {
     // "Bad Request" — when x-mock-response-code: 400
     if (requestedStatusCode === '400') {
       res.writeHead(400, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":400,"statusMessage":"Bad Request","message":"Invalid input"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/verify","statusCode":400,"statusMessage":"Bad Request","message":"Invalid input"}));
     }
 
     // "Unauthorized" — when x-mock-response-code: 401
     if (requestedStatusCode === '401') {
       res.writeHead(401, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":401,"statusMessage":"Unauthorized","message":"That code or link is wrong or has expired"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/verify","statusCode":401,"statusMessage":"Unauthorized","message":"That code or link is wrong or has expired"}));
     }
 
     // "Internal Server Error" — when x-mock-response-code: 500
     if (requestedStatusCode === '500') {
       res.writeHead(500, {"Content-Type":"application/json"});
-      return res.end(JSON.stringify({"error":true,"url":"http://localhost:4000/api/auth/verify","statusCode":500,"statusMessage":"Internal Server Error","message":"Server Error"}));
+      return res.end(JSON.stringify({"error":true,"url":"http://localhost:3000/api/auth/verify","statusCode":500,"statusMessage":"Internal Server Error","message":"Server Error"}));
     }
 
     // "OK" — default

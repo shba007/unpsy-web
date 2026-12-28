@@ -18,9 +18,9 @@ Keep the source SVG simple, clean, and generator-friendly:
 - **Square canvas:** `width="512" height="512" viewBox="0 0 512 512"` (or `128×128` — always `1:1` aspect ratio).
 - **Safe padding:** Leave ~6–10% transparent padding around the mark so rounded corners, maskable PWA icons, and iOS/Android launchers never clip it.
 - **No external dependencies:** No `<image>` links, web fonts, or `<filter>` effects that break in headless rasterizers (`sharp`, `tauri icon`, SVG icon bundlers).
-- **Brand colour:** `public/logo.svg` is filled with Unpsy teal `#1E7F77`. No gradients or second colour.
-- **Geometry:** the mark is the Unpsy psi; do not redraw it.
-- **In-app copy:** `app/assets/icons/logo.svg` is the same path with `fill="currentColor"` so it follows the theme.
+- **Brand colour:** `public/logo.svg` is filled with Unpsy teal `#37B1A7`. No gradients or second colour.
+- **Geometry:** the mark is the Unpsy dotted brain; do not redraw it.
+- **In-app copy:** `app/assets/icons/logo.svg` has the same paths with `fill="currentColor"` so it follows the theme.
 
 ---
 
@@ -45,7 +45,7 @@ Keep the source SVG simple, clean, and generator-friendly:
 ### Step 1: Copy canonical SVG to `app/assets/icons/logo.svg`
 
 ```bash
-sed 's/fill="#1E7F77"/fill="currentColor"/' public/logo.svg > app/assets/icons/logo.svg
+sed 's/fill="#37B1A7"/fill="currentColor"/g' public/logo.svg > app/assets/icons/logo.svg
 ```
 
 ### Step 2: Generate Tauri Desktop, iOS & Android Icons (if `src-tauri/` exists)
@@ -64,8 +64,8 @@ import sharp from 'sharp'
 import { mkdirSync } from 'node:fs'
 
 const SRC = 'public/logo.svg'
-const THEME_BG = '#FFFFFF' // match pwa.manifest.background_color in nuxt.config.ts
-const SIZES = [48, 72, 96, 128, 192, 384, 512]
+const THEME_BG = '#101212' // match pwa.manifest.background_color in nuxt.config.ts
+const SIZES = [48, 72, 96, 128, 192, 384, 512, 1024]
 
 mkdirSync('public/pwa', { recursive: true })
 

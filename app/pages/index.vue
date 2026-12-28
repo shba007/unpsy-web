@@ -5,7 +5,7 @@ const description = `A psychoanalytical web tool for diverse assessments and aut
 const {
   public: { siteUrl },
 } = useRuntimeConfig()
-const imageUrl = `${siteUrl}/previews/landing.webp`
+const imageUrl = `${siteUrl}/preview/landscape-1.png`
 
 useSeoMeta({
   title,

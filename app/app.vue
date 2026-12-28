@@ -15,8 +15,8 @@ useHead({
 
 useSeoMeta({
   ogType: 'website',
-  ogImageWidth: 1280,
-  ogImageHeight: 640,
+  ogImageWidth: 2560,
+  ogImageHeight: 1280,
   fbAppId: 966242223397117,
   twitterCard: 'summary_large_image',
   colorScheme: 'dark',

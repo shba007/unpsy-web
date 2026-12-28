@@ -10,12 +10,12 @@ HTTP API and MCP server built into the Unpsy Nuxt app.
 | Environment | Start with                     | `base_url`                                    |
 | ----------- | ------------------------------ | --------------------------------------------- |
 | Development | `bun run dev`                  | `http://localhost:3000`                       |
-| Stage       | `docker compose up -d --build` | `http://localhost:4000`                       |
+| Stage       | `docker compose up -d --build` | `http://localhost:3000`                       |
 | Production  | Cloud Docker deployment        | Placeholder in Git; never commit the real URL |
 
 ## Signed-in requests
 
-`Score Scale`, `Get User Profile`, `Update User Profile` and `Submit Feedback` need a session, which only Google sign-in creates. Without one they return 401 and their tests accept that. With a session they write to the Notion workspace of the target, so use test data.
+`Score Scale`, `List Reports`, `Get Report`, `Get User Profile`, `Update User Profile` and `Submit Feedback` need a session, created by Google sign-in or by `Verify Sign In Code`. `Request Sign In Code` needs SMTP settings on the target and returns 503 without them. Without one they return 401 and their tests accept that. With a session they write to the Notion workspace of the target, so use test data.
 
 ## What is here
 

@@ -1,7 +1,10 @@
 name: 'unpsy-dev'
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        SITE_URL: ${NUXT_PUBLIC_SITE_URL}
     restart: on-failure:3
     environment:
       NODE_ENV: ${NODE_ENV}
@@ -21,7 +24,7 @@ services:
     volumes:
       - app-data:/app/static
     ports:
-      - 4000:3000
+      - 3000:3000
     healthcheck:
       test: ['CMD', 'bun', '-e', "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s

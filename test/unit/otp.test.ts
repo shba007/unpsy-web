@@ -1,5 +1,5 @@
 import { createStorage } from 'unstorage'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { createOtp, OTP_TTL, verifyOtp } from '../../server/utils/otp'
 
 const email = 'a@example.test'

@@ -1,12 +1,9 @@
-# Code Editor files
 .vs
 .vscode
 
-# Git/Github
 .git
 .github
 
-# Nuxt dev/build outputs
 .cache
 .data
 .nuxt
@@ -14,32 +11,24 @@
 .output
 dist
 
-# Node dependencies
 node_modules
 
-# Logs
 logs
 *.log
 
-# Test
 coverage
 
-# Misc
 .DS_Store
 .fleet
 .idea
 
-# Env files
 .env*
 
-# Tauri files
 src-tauri
 
-# Database files
 *.db
 *.db-*
 
-# Docker files
 .dockerignore
 Dockerfile
 temp

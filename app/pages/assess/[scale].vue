@@ -133,10 +133,10 @@ function badge(position: number, value: number | null) {
     <div v-if="result" class="flex flex-wrap gap-3 print:hidden">
       <button type="button" class="btn-glass" @click="result = undefined">Edit answers</button>
       <button type="button" class="btn-glass" @click="startOver">New entry</button>
-      <button type="button" class="btn-primary" @click="printScores"><NuxtIcon name="local:print" class="text-base" />Print</button>
+      <button type="button" class="btn-primary" @click="printScores"><NuxtIcon name="local:print" class="text-base" aria-hidden="true" />Print</button>
     </div>
     <button v-else type="button" class="btn-primary" :disabled="isScoring" @click="score">
-      <NuxtIcon v-if="isScoring" name="local:loader" class="text-base" />
+      <NuxtIcon v-if="isScoring" name="local:loader" class="text-base" aria-hidden="true" />
       {{ firstMissing === -1 ? 'Calculate scores' : `Next missing item (${firstMissing + 1})` }}
     </button>
   </header>

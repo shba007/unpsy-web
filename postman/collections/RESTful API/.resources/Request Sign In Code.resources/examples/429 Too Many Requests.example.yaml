@@ -25,7 +25,7 @@ response:
     content: |-
       {
         "error": true,
-        "url": "http://localhost:4000/api/auth/otp",
+        "url": "http://localhost:3000/api/auth/otp",
         "statusCode": 429,
         "statusMessage": "Too Many Requests",
         "message": "Please wait a minute before asking for another code"

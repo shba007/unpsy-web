@@ -9,7 +9,7 @@ info:
 servers:
   - url: http://localhost:3000
     description: Development (bun run dev)
-  - url: http://localhost:4000
+  - url: http://localhost:3000
     description: Stage (local Docker)
 tags:
   - name: Health
@@ -130,7 +130,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 500
                     statusMessage: Internal Server Error
                     message: Scale catalogue is unavailable
@@ -360,7 +360,7 @@ paths:
                   summary: Invalid Submission
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 400
                     statusMessage: Bad Request
                     message: 'scale: Unknown scale'
@@ -368,7 +368,7 @@ paths:
                   summary: Wrong Response Count
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 400
                     statusMessage: Bad Request
                     message: Expected 90 responses, received 1
@@ -376,7 +376,7 @@ paths:
                   summary: Invalid Value
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 400
                     statusMessage: Bad Request
                     message: Invalid value for item 1
@@ -391,7 +391,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -406,7 +406,7 @@ paths:
                   summary: Inactive Account
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 402
                     statusMessage: Inactive Account
                     message: Inactive Account
@@ -421,7 +421,7 @@ paths:
                   summary: Scale Not Found
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 404
                     statusMessage: Scale not found
                     message: Scale not found
@@ -436,7 +436,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/scale
+                    url: http://localhost:3000/api/scale
                     statusCode: 500
                     statusMessage: Server Error
                     message: Server Error
@@ -475,7 +475,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/user
+                    url: http://localhost:3000/api/user
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -490,7 +490,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/user
+                    url: http://localhost:3000/api/user
                     statusCode: 500
                     statusMessage: Server Error
                     message: Server Error
@@ -535,7 +535,7 @@ paths:
                   summary: Invalid Profile
                   value:
                     error: true
-                    url: http://localhost:4000/api/user
+                    url: http://localhost:3000/api/user
                     statusCode: 400
                     statusMessage: Bad Request
                     message: 'name: Please enter your full name'
@@ -550,7 +550,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/user
+                    url: http://localhost:3000/api/user
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -565,7 +565,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/user
+                    url: http://localhost:3000/api/user
                     statusCode: 500
                     statusMessage: Server Error
                     message: Server Error
@@ -616,7 +616,7 @@ paths:
                   summary: Invalid Feedback
                   value:
                     error: true
-                    url: http://localhost:4000/api/feedback
+                    url: http://localhost:3000/api/feedback
                     statusCode: 400
                     statusMessage: Bad Request
                     message: 'helpful: Invalid input: expected boolean, received undefined'
@@ -631,7 +631,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/feedback
+                    url: http://localhost:3000/api/feedback
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -646,7 +646,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/feedback
+                    url: http://localhost:3000/api/feedback
                     statusCode: 500
                     statusMessage: Server Error
                     message: Server Error
@@ -701,7 +701,7 @@ paths:
                   summary: Bad Request
                   value:
                     error: true
-                    url: http://localhost:4000/api/report?cursor=abc
+                    url: http://localhost:3000/api/report?cursor=abc
                     statusCode: 400
                     statusMessage: Bad Request
                     message: Unknown page
@@ -716,7 +716,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/report
+                    url: http://localhost:3000/api/report
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -731,7 +731,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/report
+                    url: http://localhost:3000/api/report
                     statusCode: 500
                     statusMessage: Server Error
                     message: Server Error
@@ -782,7 +782,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    url: http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
                     statusCode: 401
                     statusMessage: Server Error
                     message: Unauthorized
@@ -797,7 +797,7 @@ paths:
                   summary: Not Found
                   value:
                     error: true
-                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    url: http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
                     statusCode: 404
                     statusMessage: Report not found
                     message: Report not found
@@ -812,7 +812,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    url: http://localhost:3000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
                     statusCode: 500
                     statusMessage: Report is incomplete
                     message: Report is incomplete
@@ -864,7 +864,7 @@ paths:
                   summary: Bad Request
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/otp
+                    url: http://localhost:3000/api/auth/otp
                     statusCode: 400
                     statusMessage: Bad Request
                     message: 'email: Please enter a valid email address'
@@ -879,7 +879,7 @@ paths:
                   summary: Too Many Requests
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/otp
+                    url: http://localhost:3000/api/auth/otp
                     statusCode: 429
                     statusMessage: Too Many Requests
                     message: Please wait a minute before asking for another code
@@ -894,7 +894,7 @@ paths:
                   summary: Bad Gateway
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/otp
+                    url: http://localhost:3000/api/auth/otp
                     statusCode: 502
                     statusMessage: Bad Gateway
                     message: The email could not be sent
@@ -909,7 +909,7 @@ paths:
                   summary: Service Unavailable
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/otp
+                    url: http://localhost:3000/api/auth/otp
                     statusCode: 503
                     statusMessage: Service Unavailable
                     message: Email sign-in is not set up
@@ -965,7 +965,7 @@ paths:
                   summary: Bad Request
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/verify
+                    url: http://localhost:3000/api/auth/verify
                     statusCode: 400
                     statusMessage: Bad Request
                     message: Invalid input
@@ -980,7 +980,7 @@ paths:
                   summary: Unauthorized
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/verify
+                    url: http://localhost:3000/api/auth/verify
                     statusCode: 401
                     statusMessage: Unauthorized
                     message: That code or link is wrong or has expired
@@ -995,7 +995,7 @@ paths:
                   summary: Internal Server Error
                   value:
                     error: true
-                    url: http://localhost:4000/api/auth/verify
+                    url: http://localhost:3000/api/auth/verify
                     statusCode: 500
                     statusMessage: Internal Server Error
                     message: Server Error

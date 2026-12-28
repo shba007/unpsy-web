@@ -387,7 +387,7 @@ response:
     content: |-
       {
         "error": true,
-        "url": "http://localhost:4000/api/scale",
+        "url": "http://localhost:3000/api/scale",
         "statusCode": 400,
         "statusMessage": "Bad Request",
         "message": "scale: Unknown scale"

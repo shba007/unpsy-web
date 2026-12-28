@@ -5,7 +5,7 @@ Unpsy is a calm clinical tool for psychologists who key in paper answer sheets: 
 > **How to Apply This Rule (Required)**
 >
 > - **Zero emojis in app UI/UX:** Never use Unicode emojis (`🌙`, `☀️`, `🔔`, `✅`, `⚠️`, `🚀`, etc.) in UI buttons, labels, headers, toggles, empty states, toasts, or status badges.
-> - **Filled, minimal, monochrome icons only:** Replace every emoji with a clean, solid-filled SVG icon using `fill="currentColor"` so it automatically adapts to light/dark themes.
+> - **Filled, minimal, monochrome icons only:** Replace every emoji with a clean, solid-filled SVG icon using `fill="currentColor"` so it automatically follows the text colour.
 > - **Match the brand geometry:** Keep silhouettes simple and single-colour; keep icon files in `app/assets/icons/` and render them with `<NuxtIcon name="local:..." />`.
 
 ---
@@ -46,20 +46,22 @@ Unpsy is a calm clinical tool for psychologists who key in paper answer sheets: 
 ## 3. UI/UX Consistency Rules
 
 - Colour comes only from the tokens in `app/assets/css/tailwind.css`, which hold the single dark theme. Do not write raw hex values or `dark:` colour variants in components.
-- Rounding: `rounded-md` for buttons and inputs, `rounded-lg` for cards and panels, `rounded-full` only for avatars and announcement pills.
-- Type: Poppins for interface text, Arkhip for the wordmark only.
+- Rounding: `rounded-full` for buttons, pills and avatars, `rounded-sm` (12px) for inputs, `rounded-lg` (32px) for tiles.
+- Type: Poppins for interface text, Exo 2 for headings (`font-heading`).
 - Every entry action must work from the keyboard, and on-screen targets must work by touch.
 
-| Token     | Light     | Dark      | Use                             |
-| :-------- | :-------- | :-------- | :------------------------------ |
-| `canvas`  | `#F7F9F9` | `#0E1514` | Page background                 |
-| `surface` | `#FFFFFF` | `#141D1C` | Cards, sidebar, inputs          |
-| `line`    | `#DCE7E6` | `#253432` | Borders and dividers            |
-| `ink`     | `#14302E` | `#E6EFEE` | Text                            |
-| `muted`   | `#5C7472` | `#93A9A6` | Supporting text                 |
-| `tint`    | `#E0F2F0` | `#173230` | Active item, current row        |
-| `accent`  | `#1E7F77` | `#4CC3B9` | Primary action, selected answer |
-| `alert`   | `#BE1848` | `#FB7185` | Errors and missing answers      |
+| Token         | sRGB      | Use                       |
+| :------------ | :-------- | :------------------------ |
+| `canvas`      | `#0F1212` | Page background           |
+| `surface`     | `#171B1B` | Cards and tiles           |
+| `raised`      | `#1F2424` | Inputs, chips, controls   |
+| `line`        | `#2C3232` | Borders and dividers      |
+| `ink`         | `#EDF0F5` | Text                      |
+| `muted`       | `#9AA5B8` | Supporting text           |
+| `accent`      | `#37B1A7` | Primary action, selection |
+| `accent-soft` | `#193331` | Active item               |
+| `success`     | `#22C55E` | True answers              |
+| `alert`       | `#E11D48` | False answers and errors  |
 
 - Never mix emojis and SVG icons inside the same view or component.
 
