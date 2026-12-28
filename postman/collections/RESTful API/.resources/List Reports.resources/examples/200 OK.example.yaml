@@ -1,0 +1,28 @@
+$kind: http-example
+name: 200 OK
+request:
+  method: GET
+  url: '{{base_url}}/api/report'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "reports": [
+          {
+            "id": "2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11",
+            "scale": "EPQ-R",
+            "createdAt": "2026-12-24T08:50:00.000Z"
+          }
+        ],
+        "nextCursor": null
+      }
+order: 1000

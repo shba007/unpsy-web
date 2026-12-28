@@ -1,0 +1,6 @@
+$kind: collection
+name: RESTful API
+description: HTTP routes served by Unpsy.
+variables:
+  - key: base_url
+    value: http://localhost:3000

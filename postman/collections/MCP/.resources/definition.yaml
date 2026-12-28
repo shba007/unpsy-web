@@ -1,0 +1,6 @@
+$kind: collection
+name: MCP
+description: Unpsy MCP server, exposed at /mcp.
+variables:
+  - key: base_url
+    value: http://localhost:3000

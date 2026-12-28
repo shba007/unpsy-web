@@ -1,0 +1,7 @@
+name: Development
+values:
+  - key: base_url
+    value: http://localhost:3000
+    enabled: true
+    type: default
+    description: Nuxt dev server started with bun run dev

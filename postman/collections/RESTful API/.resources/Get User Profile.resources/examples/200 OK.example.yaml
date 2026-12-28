@@ -1,0 +1,24 @@
+$kind: http-example
+name: 200 OK
+request:
+  method: GET
+  url: '{{base_url}}/api/user'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Alex Rivera",
+        "dob": "1998-05-14",
+        "gender": "male",
+        "phone": "+14155550198"
+      }
+order: 1000

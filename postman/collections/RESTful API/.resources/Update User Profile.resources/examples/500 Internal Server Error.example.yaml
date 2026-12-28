@@ -1,0 +1,36 @@
+$kind: http-example
+name: 500 Internal Server Error
+request:
+  method: POST
+  url: '{{base_url}}/api/user'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Alex Rivera",
+        "dob": "1998-05-14",
+        "gender": "male",
+        "phone": "+14155550198"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/user",
+        "statusCode": 500,
+        "statusMessage": "Server Error",
+        "message": "Server Error"
+      }
+order: 4000

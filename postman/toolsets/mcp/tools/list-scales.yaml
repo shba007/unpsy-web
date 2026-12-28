@@ -1,0 +1,27 @@
+version: 1
+id: 7acad0f3-3f01-4a39-a40a-71ee29b0ad09
+name: list-scales
+title: List Scales
+description: List the psychological assessment scales that Unpsy can score, with their item count, answer options and subscales
+inputSchema:
+  type: object
+  properties: {}
+implementation:
+  type: static
+  response:
+    type: json
+    value:
+      - name: EPQ
+        title: Eysenck Personality Questionnaire
+        type: binary
+        count: 101
+        options:
+          - name: 'False'
+            value: 0
+          - name: 'True'
+            value: 1
+        subScales:
+          - psychoticism
+          - neuroticism
+          - extraversion
+          - lie-scale

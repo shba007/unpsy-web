@@ -73,7 +73,7 @@ function CompositeFunction(_result: { name: string; score: number }[]) {
   const raw = _result.find(({ name }) => name === 'raw')?.score ?? 0
   const pst = _result.find(({ name }) => name === 'pst')?.score ?? 0
 
-  result.push({ name: 'psdi', score: Math.round((raw / pst) * 100) / 100 })
+  result.push({ name: 'psdi', score: pst ? Math.round((raw / pst) * 100) / 100 : 0 })
   result.push({ name: 'gsi', score: Math.round((raw / 90) * 100) / 100 })
 
   return result

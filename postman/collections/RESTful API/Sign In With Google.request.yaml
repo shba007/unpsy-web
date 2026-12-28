@@ -1,0 +1,18 @@
+$kind: http-request
+name: Sign In With Google
+method: GET
+url: '{{base_url}}/auth/google'
+headers:
+  - key: Accept
+    value: application/json
+order: 3000
+settings:
+  followRedirects: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Redirects to Google", function () {
+        pm.response.to.have.status(302);
+        pm.expect(pm.response.headers.get("Location")).to.match(/^https:\/\/accounts\.google\.com\//);
+      });

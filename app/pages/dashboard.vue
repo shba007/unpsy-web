@@ -1,157 +1,133 @@
 <script setup lang="ts">
-const title = `Dashboard`
-const description = `A psychoanalytical web tool for diverse assessments and automatic analysis with a built-in scanner. 
-It includes various assessments scales like EPQ, MACI, MCMI, TCI, JEPQ.`
-const {
-  public: { siteUrl },
-} = useRuntimeConfig()
-const imageUrl = `${siteUrl}/previews/dashboard.webp`
-
 definePageMeta({
-  // middleware: 'auth',
   layout: 'app',
+  middleware: ['auth'],
 })
 
-useSeoMeta({
-  title: title,
-  ogTitle: title,
-  twitterTitle: title,
-  description: description,
-  ogDescription: description,
-  twitterDescription: description,
-  ogImage: imageUrl,
-  twitterImage: imageUrl,
-  ogUrl: `${siteUrl}/dashboard`,
+useSeoMeta({ title: 'Scales', robots: 'noindex' })
+
+const { data: scales, status, error, refresh } = useFetch('/api/scale')
+
+const query = ref('')
+const search = useTemplateRef('search')
+
+const filters = [
+  { key: 'all', label: 'All' },
+  { key: 'binary', label: 'True / False' },
+  { key: 'pentanary', label: 'Five-point' },
+  { key: 'recent', label: 'Recently updated' },
+] as const
+
+const filter = ref<(typeof filters)[number]['key']>('all')
+
+const matches = computed(() => {
+  const term = query.value.trim().toLowerCase().replaceAll('-', ' ')
+  const type = filter.value === 'binary' || filter.value === 'pentanary' ? filter.value : undefined
+
+  const items = (scales.value ?? []).filter((scale) => (!type || scale.type === type) && [scale.name, scale.title, ...scale.subScales].join(' ').toLowerCase().replaceAll('-', ' ').includes(term))
+
+  return filter.value === 'recent' ? items.toSorted((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)) : items
 })
 
-useSchemaOrg([
-  defineBreadcrumb({
-    itemListElement: [{ name: 'Dashboard', item: '/dashboard' }],
-  }),
-])
+const formats = computed(() => new Set((scales.value ?? []).map(({ type }) => type)).size)
 
-// ── Data ─────────────────────────────────────────────────────────────────────
-const { data: scales } = useFetch('/api/scale', { method: 'GET' })
+const relativeTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
 
-// ── Responsive grid chunking ──────────────────────────────────────────────────
-// Mirrors Splide grid: rows=2, cols=1/2/3 at 0/768/1280px
-const { width } = useWindowSize()
+function updated(date: string) {
+  const days = Math.round((Date.parse(date) - Date.now()) / 86_400_000)
 
-const gridCols = computed(() => {
-  if (width.value >= 1280) return 3
-  if (width.value >= 768) return 2
-  return 1
+  if (days > -30) return `Updated ${relativeTime.format(days, 'day')}`
+  if (days > -365) return `Updated ${relativeTime.format(Math.round(days / 30), 'month')}`
+  return `Updated ${relativeTime.format(Math.round(days / 365), 'year')}`
+}
+
+const chipLabel = (name: string) => name.charAt(0).toUpperCase() + name.slice(1).replaceAll('-', ' ')
+
+function startAssessment() {
+  search.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  search.value?.focus({ preventScroll: true })
+}
+
+function openFirst() {
+  const first = matches.value[0]
+  if (first) navigateTo(`/assess/${first.name}`)
+}
+
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key !== '/' || event.target === search.value) return
+
+  event.preventDefault()
+  search.value?.focus()
 })
-
-const ROWS = 2
-const itemsPerSlide = computed(() => ROWS * gridCols.value)
-
-const chunkedScales = computed(() => {
-  const items = scales.value ?? []
-  const size = itemsPerSlide.value
-  const chunks: (typeof items)[] = []
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size))
-  }
-  return chunks
-})
-
-// ── Keen Slider ───────────────────────────────────────────────────────────────
-const currentSlide = ref(0)
-const totalSlides = computed(() => chunkedScales.value.length)
-
-const [sliderRef, slider] = useKeenSlider({
-  initial: 0,
-  slideChanged(s) {
-    currentSlide.value = s.track.details.rel
-  },
-})
-
-// Re-initialise slider when the number of chunks changes (breakpoint resize)
-watch(chunkedScales, async () => {
-  await nextTick()
-  currentSlide.value = 0
-  slider.value?.update({}, 0)
-})
-
-const prev = () => slider.value?.prev()
-const next = () => slider.value?.next()
-const goTo = (idx: number) => slider.value?.moveToIdx(idx)
-
-// ── Scale modal state ─────────────────────────────────────────────────────────
-const selectedScaleName = ref<string | null>(null)
-const selectedScale = computed(() => (selectedScaleName.value ? scales.value?.find(({ name }) => name === selectedScaleName.value) : undefined))
-const openedModel = ref<'scale' | 'payment' | 'feedback' | null>(null)
 </script>
 
 <template>
-  <section class="relative flex flex-col">
-    <!-- Slider track -->
-    <div ref="sliderRef" class="keen-slider py-2">
-      <div v-for="(chunk, chunkIdx) in chunkedScales" :key="chunkIdx" class="keen-slider__slide">
-        <!-- CSS grid replicates the Splide rows×cols layout -->
-        <div class="grid gap-3" :style="{ gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))` }">
-          <CardScale
-            v-for="{ name, type, count, subScales, updatedAt, publishedAt } in chunk"
-            :key="name"
-            :name="name"
-            :type="type"
-            :count="count"
-            :sub-scales="subScales"
-            :updated-at="updatedAt"
-            :published-at="publishedAt"
-            @open-test="
-              () => {
-                selectedScaleName = name
-                openedModel = 'scale'
-              }
-            "
-            @open-payment="
-              () => {
-                selectedScaleName = name
-                openedModel = 'payment'
-              }
-            " />
-        </div>
-      </div>
+  <section class="flex flex-col gap-6 lg:min-h-[296px] lg:flex-row" aria-label="Overview">
+    <div class="tile flex flex-1 flex-col items-start justify-between gap-5 p-6 md:p-10">
+      <p class="text-muted">Paper answer sheet in hand?</p>
+      <p class="max-w-[600px] font-heading text-heading-l md:text-heading-xl">Score a scale and get every subscale calculated</p>
+      <button type="button" class="btn-primary" @click="startAssessment">New assessment</button>
     </div>
-
-    <!-- Controls: arrows + pagination -->
-    <div class="mt-4 flex items-center justify-between">
-      <!-- Pagination dots -->
-      <ul class="flex gap-1">
-        <li v-for="(_, idx) in chunkedScales" :key="idx" class="flex items-center">
-          <button
-            :class="['rounded-full transition-all duration-300', idx === currentSlide ? 'h-[10px] w-[10px] bg-primary-500' : 'h-[6px] w-[6px] bg-white']"
-            :aria-label="`Go to slide ${idx + 1}`"
-            @click="goTo(idx)" />
-        </li>
-      </ul>
-
-      <!-- Prev / Next arrows -->
-      <div class="ml-auto flex w-16 justify-between">
-        <button class="disabled:opacity-40" :disabled="currentSlide === 0" aria-label="Previous" @click="prev">
-          <NuxtIcon name="local:chevron-bold" class="rotate-180" />
-        </button>
-        <button class="disabled:opacity-40" :disabled="currentSlide === totalSlides - 1" aria-label="Next" @click="next">
-          <NuxtIcon name="local:chevron-bold" />
-        </button>
+    <dl class="grid grid-cols-2 gap-6 lg:w-[544px]">
+      <div class="flex flex-col-reverse justify-start gap-1 rounded-lg bg-accent-soft p-8">
+        <dt class="text-sm text-muted">Scales</dt>
+        <dd class="font-heading text-heading-xl">{{ scales?.length ?? '–' }}</dd>
       </div>
-    </div>
-
-    <!-- Scale modal -->
-    <ModalScale
-      v-if="openedModel === 'scale' && selectedScale"
-      :is-open="openedModel === 'scale'"
-      :name="selectedScale.name"
-      :type="selectedScale.type"
-      :count="selectedScale.count"
-      :options="selectedScale.options"
-      @close="
-        () => {
-          selectedScaleName = null
-          openedModel = null
-        }
-      " />
+      <div class="tile flex flex-col-reverse justify-start gap-1 p-8">
+        <dt class="text-sm text-muted">Answer formats</dt>
+        <dd class="font-heading text-heading-xl">{{ scales ? formats : '–' }}</dd>
+      </div>
+    </dl>
   </section>
+
+  <div id="scales" class="flex scroll-mt-6 flex-wrap items-center justify-between gap-4">
+    <h1 class="text-heading-l">Scales</h1>
+    <div class="flex flex-wrap items-center gap-4">
+      <label class="relative w-full sm:w-72">
+        <span class="sr-only">Search scales</span>
+        <NuxtIcon name="local:search" class="absolute left-4 top-1/2 -translate-y-1/2 text-2xl text-muted" aria-hidden="true" />
+        <input
+          ref="search"
+          v-model="query"
+          type="search"
+          class="h-11 w-full rounded-full bg-raised pl-12 pr-4 text-sm placeholder:text-muted"
+          placeholder="Search, press / to focus"
+          @keydown.enter="openFirst" />
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter scales">
+        <button
+          v-for="{ key, label } in filters"
+          :key="key"
+          type="button"
+          class="chip border"
+          :class="filter === key ? 'border-accent !bg-accent-soft' : 'border-transparent'"
+          :aria-pressed="filter === key"
+          @click="filter = key">
+          {{ label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p v-if="status === 'pending'" class="text-muted">Loading scales…</p>
+  <div v-else-if="error" class="tile flex flex-wrap items-center justify-between gap-3 p-6">
+    <p class="text-alert">The scale list could not be loaded.</p>
+    <button type="button" class="btn-glass" @click="refresh()">Try again</button>
+  </div>
+  <p v-else-if="!matches.length" class="text-muted">No scale matches your search.</p>
+
+  <ul v-else class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <li v-for="{ name, title, count, type, subScales, updatedAt } in matches" :key="name" class="tile flex flex-col gap-5 p-6">
+      <h2 class="text-heading-m" :title="title">{{ name }}</h2>
+      <p class="text-sm text-muted">{{ count }} items · {{ type === 'binary' ? 'True / False' : 'Five-point' }} · {{ subScales.length }} subscales</p>
+      <ul class="flex flex-wrap gap-2" aria-label="Subscales">
+        <li v-for="subScale in subScales.slice(0, 3)" :key="subScale" class="chip">{{ chipLabel(subScale) }}</li>
+        <li v-if="subScales.length > 3" class="chip">+{{ subScales.length - 3 }} more</li>
+      </ul>
+      <div class="mt-auto flex items-center justify-between gap-3">
+        <span class="text-xs font-medium text-muted">{{ updated(updatedAt) }}</span>
+        <NuxtLink :to="`/assess/${name}`" class="btn-primary" :aria-label="`Start ${name}, ${title}`">Start</NuxtLink>
+      </div>
+    </li>
+  </ul>
 </template>

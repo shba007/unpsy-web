@@ -1,26 +1,42 @@
 <script setup lang="ts">
 const { proxy: gaProxy } = useScriptGoogleAnalytics()
+const { loggedIn } = useUserSession()
 
-const isModelContactOpen = useState<boolean>('isModelContactOpen', () => false)
-
-function onContact(action: boolean) {
-  if (action) {
-    isModelContactOpen.value = true
-    gaProxy.gtag('event', 'contact_open')
-  } else {
-    isModelContactOpen.value = false
-    gaProxy.gtag('event', 'contact_close')
-  }
-}
+const contacts = [
+  { method: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919330504883' },
+  { method: 'call', label: 'Call', href: 'tel:+919330504883', icon: 'phone' },
+]
+const socials = [
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/mindful.healing.path' },
+  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/mindful.healing.path' },
+]
 </script>
 
 <template>
-  <div>
-    <LazySiteHeader hydrate-on-idle />
-    <main class="relative mx-auto flex min-h-screen max-w-[90rem] flex-col gap-4 overflow-hidden px-2 md:mb-8 md:px-4">
+  <div class="page min-h-screen !pt-4 md:!pt-8">
+    <header class="flex h-[72px] items-center justify-between">
+      <NuxtLink to="/" aria-label="Unpsy home"><AppBrand /></NuxtLink>
+      <NuxtLink :to="loggedIn ? '/dashboard' : '/auth/signin'" class="btn-glass">{{ loggedIn ? 'Open app' : 'Sign in' }}</NuxtLink>
+    </header>
+
+    <main class="flex flex-1 flex-col gap-6">
       <slot />
-      <LazySiteFooter hydrate-on-visible @contact="onContact(true)" />
-      <LazyModalContact v-show="isModelContactOpen" hydrate-on-visible :is-open="isModelContactOpen" @close="onContact(false)" />
     </main>
+
+    <footer class="flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+      <div class="flex flex-wrap items-center gap-2">
+        <span>Need help?</span>
+        <a v-for="{ method, label, href, icon } in contacts" :key="method" :href="href" target="_blank" rel="noopener" class="btn-glass" @click="gaProxy.gtag('event', 'contact', { method })">
+          <NuxtIcon :name="`local:${icon ?? method}`" class="text-base" />
+          {{ label }}
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a v-for="{ label, icon, href } in socials" :key="label" :href="href" :aria-label="label" target="_blank" rel="noopener" class="hover:text-accent">
+          <NuxtIcon :name="`local:${icon}`" class="text-2xl" />
+        </a>
+        <a href="https://shirsendu-bairagi.dev" target="_blank" rel="noopener" class="hover:text-accent">© 2020–{{ new Date().getFullYear() }} Shirsendu Bairagi</a>
+      </div>
+    </footer>
   </div>
 </template>

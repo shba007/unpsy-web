@@ -1,30 +1,10 @@
-export default defineCachedEventHandler<Promise<SubscribedScale[]>>(
+export default defineCachedEventHandler<Promise<Scale[]>>(
   async () => {
-    try {
-      const scales = await readYamlFile<SubscribedScale>('scales.yml')
+    const scales = await readYamlFile<Scale>('scales.yml')
 
-      if (!scales) throw createError({ statusCode: 500, statusMessage: 'scales is undefined' })
+    if (!scales) throw createError({ statusCode: 500, statusMessage: 'Scale catalogue is unavailable' })
 
-      return scales.map(({ name, type, count, subScales, options, monthlyPrice, publishedAt, updatedAt }) => {
-        // const subscribedScale = subscribedScales.find((subscribedScale) => subscribedScale.name === name)
-
-        return {
-          name: name,
-          type: type.toLowerCase() as ScaleType,
-          count,
-          options,
-          subScales,
-          monthlyPrice,
-          // expiresAt: subscribedScale?.expiresAt.toISOString() ?? null,
-          updatedAt: updatedAt,
-          publishedAt: publishedAt,
-        }
-      })
-    } catch (error: unknown) {
-      console.error('API scale/index GET', error)
-
-      throw createError({ statusCode: 500, statusMessage: 'Some Unknown Error Found' })
-    }
+    return scales.map((scale) => ({ ...scale, type: scale.type.toLowerCase() as ScaleType }))
   },
   { maxAge: 60 * 60 }
 )

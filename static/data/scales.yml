@@ -1,5 +1,6 @@
 ---
 - name: EPQ
+  title: Eysenck Personality Questionnaire
   type: binary
   count: 101
   monthlyPrice: 20
@@ -16,6 +17,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: EPQ-R
+  title: Eysenck Personality Questionnaire - Revised
   type: binary
   count: 90
   monthlyPrice: 18
@@ -32,6 +34,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: JTCI
+  title: Junior Temperament and Character Inventory
   type: binary
   count: 108
   monthlyPrice: 21
@@ -53,6 +56,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: MACI
+  title: Millon Adolescent Clinical Inventory
   type: binary
   count: 160
   monthlyPrice: 32
@@ -95,6 +99,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: MCMI-3
+  title: Millon Clinical Multiaxial Inventory - III
   type: binary
   count: 175
   monthlyPrice: 35
@@ -134,6 +139,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: MMPI-RF
+  title: Minnesota Multiphasic Personality Inventory - RF
   type: binary
   count: 338
   monthlyPrice: 67
@@ -196,6 +202,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: MPQ
+  title: Multidimensional Personality Questionnaire
   type: binary
   count: 100
   monthlyPrice: 20
@@ -217,6 +224,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: TCI
+  title: Temperament and Character Inventory
   type: binary
   count: 240
   monthlyPrice: 48
@@ -238,6 +246,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: SCL-90R
+  title: Symptom Checklist-90-Revised
   type: pentanary
   count: 90
   monthlyPrice: 27
@@ -269,6 +278,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: DSMD-A
+  title: Devereux Scales of Mental Disorders - Adolescent
   type: pentanary
   count: 110
   monthlyPrice: 33
@@ -293,6 +303,7 @@
   publishedAt: '2024-02-23T14:08:44.658Z'
   updatedAt: '2024-02-23T14:08:44.658Z'
 - name: DSMD-C
+  title: Devereux Scales of Mental Disorders - Child
   type: pentanary
   count: 111
   monthlyPrice: 33

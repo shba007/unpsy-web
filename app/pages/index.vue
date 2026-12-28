@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const title = `Psychological Assessment Toolkit`
-const description = `A psychoanalytical web tool for diverse assessments and automatic analysis with a built-in scanner. 
-It includes various assessments scales like EPQ, MACI, MCMI, TCI, JEPQ.`
+const description = `A psychoanalytical web tool for diverse assessments and automatic analysis. A built-in scanner is coming soon. It includes assessment scales like EPQ, MACI, MCMI, TCI and JTCI.`
 
 const {
   public: { siteUrl },
@@ -9,10 +8,10 @@ const {
 const imageUrl = `${siteUrl}/previews/landing.webp`
 
 useSeoMeta({
-  title: title,
+  title,
   ogTitle: title,
   twitterTitle: title,
-  description: description,
+  description,
   ogDescription: description,
   twitterDescription: description,
   ogImage: imageUrl,
@@ -20,31 +19,39 @@ useSeoMeta({
   ogUrl: siteUrl,
 })
 
-useSchemaOrg([
-  defineBreadcrumb({
-    itemListElement: [{ name: 'Home', item: '/' }],
-  }),
-])
+useSchemaOrg([defineBreadcrumb({ itemListElement: [{ name: 'Home', item: '/' }] })])
 </script>
 
 <template>
-  <main class="flex h-screen w-screen flex-col-reverse items-center justify-center md:flex-row">
-    <section class="flex flex-col gap-6 p-4 md:ml-12 md:gap-8">
-      <h6 class="w-fit rounded-full border border-primary-500 px-4 py-3 text-sm">Created by Psychologist for Psychologist</h6>
-      <h1 class="whitespace-nowrap text-3xl md:text-5xl">
-        Calculator for <br />
-        Psychologist
-      </h1>
-      <h3 class="max-w-[34rem] text-base !leading-normal md:text-lg">The best way calculate scales, create and manage reports, track patients history and many more.</h3>
-      <ButtonCTA title="Get Started" to="/dashboard" />
-    </section>
-    <section class="relative w-full flex-grow overflow-hidden md:h-screen">
-      <NuxtPicture src="/images/grid.svg" class="absolute right-0 top-0 object-cover opacity-20">
-        <source media="(min-width: 1024px)" src="/images/grid.svg" />
-        <source media="(min-width: 768px)" src="/images/grid.svg" />
-        <source media="(min-width: 100px)" src="/images/grid.svg" />
-      </NuxtPicture>
-      <NuxtImg src="/images/hero-image.png" alt="hero-image" width="100%" height="100%" class="ml-auto object-cover md:h-full" />
-    </section>
-  </main>
+  <section class="tile relative flex flex-col items-center gap-8 p-6 md:p-10 lg:h-[640px] lg:flex-row lg:justify-between lg:px-16 lg:py-0">
+    <div class="flex w-full max-w-[700px] flex-col items-start gap-6">
+      <p class="tag">● Created by psychologists, for psychologists</p>
+      <h1 class="text-heading-l uppercase sm:text-heading-xl lg:text-display">Calculator for psychologists</h1>
+      <p class="max-w-[520px] text-lg text-muted">Calculate scales and get every subscale scored from a paper answer sheet.</p>
+      <NuxtLink to="/dashboard" class="btn-primary">Get started</NuxtLink>
+    </div>
+
+    <div class="relative shrink-0">
+      <NuxtImg src="/images/hero-image.png" alt="" width="480" height="600" class="h-auto max-h-[420px] w-full max-w-[480px] object-contain lg:h-[600px] lg:max-h-none" />
+      <div class="absolute bottom-[70px] left-0 hidden w-60 flex-col gap-2 rounded-md bg-glass-panel p-5 backdrop-blur-[17px] lg:-left-9 lg:flex" aria-hidden="true">
+        <p class="font-heading text-heading-m">EPQ-R</p>
+        <p class="text-sm text-accent-text">4 subscales scored</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid gap-6 md:grid-cols-3" aria-label="Features">
+    <article class="flex min-h-60 flex-col justify-between gap-6 rounded-lg bg-accent-soft p-8">
+      <h2 class="text-heading-xl">{{ scaleNames.length }} scales</h2>
+      <p>Including EPQ, MACI, MCMI, TCI and JTCI.</p>
+    </article>
+    <article class="tile flex min-h-60 flex-col justify-between gap-6 p-8">
+      <h2 class="text-heading-l">Blocks of five</h2>
+      <p class="text-muted">Enter answers in the same rhythm as the paper sheet.</p>
+    </article>
+    <article class="tile flex min-h-60 flex-col items-start justify-between gap-6 p-8">
+      <p class="tag">● Coming soon</p>
+      <p class="text-muted">Report management, patient history and a built-in scanner.</p>
+    </article>
+  </section>
 </template>

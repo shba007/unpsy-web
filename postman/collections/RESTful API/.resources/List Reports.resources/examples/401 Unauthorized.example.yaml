@@ -1,0 +1,25 @@
+$kind: http-example
+name: 401 Unauthorized
+request:
+  method: GET
+  url: '{{base_url}}/api/report'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/report",
+        "statusCode": 401,
+        "statusMessage": "Server Error",
+        "message": "Unauthorized"
+      }
+order: 3000

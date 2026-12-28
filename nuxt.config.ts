@@ -1,59 +1,85 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+import { version } from './package.json'
+
+const host = process.env.TAURI_DEV_HOST || 'localhost'
+const port = process.env.PORT ? parseInt(process.env.PORT) : 3000
+
+const nativeConfig =
+  process.env.PLATFORM_ENV === 'native'
+    ? {
+        ssr: false,
+        devServer: { host },
+        ignore: ['**/src-tauri/**', '**/node_modules/**', '**/dist/**', '**/.git/**', '**/.nuxt/**', '**/.output/**'],
+        vite: {
+          clearScreen: false,
+          envPrefix: ['VITE_', 'TAURI_'],
+          server: {
+            strictPort: true,
+            port,
+            host: host || false,
+            hmr: host
+              ? {
+                  protocol: 'ws',
+                  host,
+                  port,
+                }
+              : undefined,
+          },
+        },
+        nitro: {
+          prerender: {
+            routes: [],
+          },
+        },
+      }
+    : {}
+
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
-  future: {
-    compatibilityVersion: 4,
-  },
+  compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: [
-    '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
     '@nuxt/scripts',
     '@nuxt/test-utils/module',
-    '@nuxtjs/color-mode',
-    '@nuxtjs/i18n',
+    '@nuxtjs/mcp-toolkit',
     '@nuxtjs/seo',
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
+    '@regle/nuxt',
     '@vite-pwa/nuxt',
     '@vueuse/nuxt',
     'nuxt-auth-utils',
-    'nuxt-keen-slider',
   ],
   nitro: {
-    compressPublicAssets: true,
+    compressPublicAssets: { gzip: true, brotli: false },
     storage: {
       fs: {
         driver: 'fs',
         base: './static',
       },
     },
-    experimental: {
-      tasks: true,
-    },
   },
   routeRules: {
-    '/': { isr: 3600 },
+    '/': { ssr: true },
     '/_ipx/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/api/**': { cors: true },
   },
   runtimeConfig: {
-    app: {
+    meta: {
       version: '',
       buildTime: '',
     },
     public: {
+      version,
       siteUrl: '',
       scripts: {
         googleAnalytics: {
           id: '',
         },
       },
-      vapidKey: '',
     },
     private: {
       notionDbId: '',
@@ -68,7 +94,7 @@ export default defineNuxtConfig({
   },
   icon: {
     componentName: 'NuxtIcon',
-    provider: 'server',
+    provider: 'none',
     mode: 'svg',
     customCollections: [
       {
@@ -76,17 +102,33 @@ export default defineNuxtConfig({
         dir: './app/assets/icons',
       },
     ],
+    clientBundle: {
+      scan: true,
+    },
+  },
+  fonts: {
+    families: [
+      { name: 'Exo 2', weights: [300, 400, 500] },
+      { name: 'Poppins', weights: [400, 500] },
+    ],
   },
   image: {},
   scripts: {
     registry: {
-      googleAnalytics: true,
+      googleAnalytics: {
+        trigger: 'onNuxtReady',
+      },
     },
   },
-  colorMode: {
-    preference: 'system',
-    fallback: 'light',
-    classSuffix: '',
+  aiReady: {
+    database: false,
+  },
+  tailwindcss: {
+    cssPath: '~/assets/css/tailwind.css',
+  },
+  mcp: {
+    name: 'Unpsy MCP Server',
+    version: '1.0.0',
   },
   site: {
     name: 'Unpsy',
@@ -95,22 +137,20 @@ export default defineNuxtConfig({
   sitemap: {
     autoLastmod: true,
     sources: ['/api/__sitemap__/urls'],
-  },
-  robots: {
-    disallow: ['/_nuxt/'],
+    exclude: ['/dashboard', '/profile', '/reports', '/reports/**', '/assess/**', '/auth/**'],
   },
   pwa: {
-    scope: '/',
-    base: '/',
+    strategies: 'buildSW',
     injectRegister: 'auto',
     registerType: 'autoUpdate',
+    includeManifestIcons: false,
     manifest: {
       name: 'Unpsy',
       short_name: 'Unpsy',
-      description: 'A psychoanalytical web tool for diverse assessments and automatic analysis with a built-in scanner',
-      theme_color: '#FFFFFF',
-      background_color: '#FFFFFF',
-      orientation: 'portrait',
+      description: 'A psychoanalytical web tool for diverse assessments and automatic analysis. A built-in scanner is coming soon',
+      theme_color: '#101212',
+      background_color: '#101212',
+      display: 'standalone',
       icons: [
         {
           src: '/pwa/icon-48.png',
@@ -198,82 +238,20 @@ export default defineNuxtConfig({
         },
       ],
       screenshots: [
-        {
-          src: '/pwa/screenshot-desktop-1.webp',
-          sizes: '1024x576',
-          type: 'image/webp',
-          form_factor: 'wide',
-          label: 'Screenshot 1',
-        },
-        {
-          src: '/pwa/screenshot-desktop-2.webp',
-          sizes: '1024x576',
-          type: 'image/webp',
-          form_factor: 'wide',
-          label: 'Screenshot 2',
-        },
-        {
-          src: '/pwa/screenshot-desktop-3.webp',
-          sizes: '1024x576',
-          type: 'image/webp',
-          form_factor: 'wide',
-          label: 'Screenshot 3',
-        },
-        {
-          src: '/pwa/screenshot-mobile-1.webp',
-          sizes: '576x1024',
-          type: 'image/webp',
-          form_factor: 'narrow',
-          label: 'Screenshot 1',
-        },
-        {
-          src: '/pwa/screenshot-mobile-2.webp',
-          sizes: '576x1024',
-          type: 'image/webp',
-          form_factor: 'narrow',
-          label: 'Screenshot 2',
-        },
-        {
-          src: '/pwa/screenshot-mobile-3.webp',
-          sizes: '576x1024',
-          type: 'image/webp',
-          form_factor: 'narrow',
-          label: 'Screenshot 3',
-        },
+        { src: '/pwa/screenshot-desktop-1.webp', sizes: '1024x576', type: 'image/webp', form_factor: 'wide', label: 'Dashboard' },
+        { src: '/pwa/screenshot-mobile-1.webp', sizes: '576x1024', type: 'image/webp', form_factor: 'narrow', label: 'Dashboard' },
       ],
     },
-    workbox: {
-      globPatterns: ['**/*.{html,css,js,jpg,jpeg,png,svg,webp,ico,mp3,wav,ogg,mp4,webm,mov,m4a,aac}'],
-      runtimeCaching: [
-        {
-          urlPattern: /\.(?:html|js|css)$/,
-          handler: 'NetworkFirst',
-          options: {
-            cacheName: 'dynamic-assets',
-          },
-        },
-        {
-          urlPattern: /\.(?:png|jpg|jpeg|svg|webp|ico|mp3|wav|ogg|mp4|webm|mov|m4a|aac)$/,
-          handler: 'CacheFirst',
-          options: {
-            cacheName: 'static-assets',
-            expiration: { maxEntries: 100, maxAgeSeconds: 7 * 24 * 60 * 60 },
-          },
-        },
-      ],
-      navigateFallback: '/',
-      cleanupOutdatedCaches: true,
-      importScripts: ['/sw-push.js'],
-    },
-    client: {
-      installPrompt: true,
-      periodicSyncForUpdates: 3600,
+    buildSW: {
+      swSrc: 'public/services/sw-main.ts',
+      globPatterns: ['**/*.{js,json,css,html,txt,svg,png,ico,webp,woff,woff2,ttf,eot,otf,wasm}'],
+      globIgnores: ['manifest**.webmanifest'],
     },
     devOptions: {
       type: 'module',
       enabled: false,
       suppressWarnings: false,
-      navigateFallback: undefined,
     },
   },
+  ...nativeConfig,
 })

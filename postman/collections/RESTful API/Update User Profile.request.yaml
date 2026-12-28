@@ -1,0 +1,26 @@
+$kind: http-request
+name: Update User Profile
+method: POST
+url: '{{base_url}}/api/user'
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Alex Rivera",
+      "dob": "1998-05-14",
+      "gender": "male",
+      "phone": "+14155550198"
+    }
+order: 7000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200, or 401 without a session", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401]);
+      });

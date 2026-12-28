@@ -1,0 +1,43 @@
+$kind: http-example
+name: 200 OK
+request:
+  method: GET
+  url: '{{base_url}}/api/scale'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "name": "EPQ",
+          "title": "Eysenck Personality Questionnaire",
+          "type": "binary",
+          "count": 101,
+          "monthlyPrice": 20,
+          "subScales": [
+            "psychoticism",
+            "neuroticism",
+            "extraversion",
+            "lie-scale"
+          ],
+          "options": [
+            {
+              "name": "False",
+              "value": 0
+            },
+            {
+              "name": "True",
+              "value": 1
+            }
+          ]
+        }
+      ]
+order: 1000

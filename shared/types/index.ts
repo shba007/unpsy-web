@@ -1,140 +1,91 @@
-export type PurchaseStatus = 'pending' | 'success' | 'failed'
+import * as z from 'zod'
+
+export const scaleNames = ['EPQ', 'EPQ-R', 'JTCI', 'MACI', 'MCMI-3', 'MMPI-RF', 'MPQ', 'TCI', 'SCL-90R', 'DSMD-A', 'DSMD-C'] as const
+
+export type ScaleName = (typeof scaleNames)[number]
+export type ScaleType = 'binary' | 'pentanary'
+
+export interface ScaleOption {
+  name: string
+  value: number
+}
 
 export interface Scale {
   name: ScaleName
+  title: string
   type: ScaleType
   count: number
   monthlyPrice: number
   subScales: string[]
+  options: ScaleOption[]
   publishedAt: string
   updatedAt: string
 }
 
-export interface SubscribedScale extends Scale {
-  options: { name: string; value: number }[]
-}
-
-/* MISC */
-export interface JWTToken {
-  id: string
-  ita: number
-  exp: number
-}
-
-export interface AuthResponse {
-  isRegistered: boolean
-  timeoutAt: string
-  retryTimeoutAt: string
-  token:
-    | {
-        auth: string
-      }
-    | {
-        access: string
-        refresh: string
-      }
-  user:
-    | {
-        name: string
-        email: string
-      }
-    | {
-        phone: string
-      }
-}
-
-export interface User {
+export interface ScaleResult {
   name: string
-  email: string | null
-  phone: string | null
-  subscriptions: Subscription[]
-  reports: Report[]
-  preference: Preference | null
-  // feedbacks: Feedback[];
+  value: number
 }
 
-export interface Subscription {
+export const scaleSubmissionSchema = z.object({
+  scale: z.enum(scaleNames, 'Unknown scale'),
+  data: z.array(z.object({ index: z.int(), value: z.int() })).nonempty('No responses submitted'),
+})
+
+export const feedbackSchema = z.object({
+  helpful: z.boolean(),
+  accuracy: z.boolean(),
+  interested: z.boolean(),
+  recommend: z.boolean(),
+  suggestion: z.string().max(2000),
+})
+
+export type NotionDB = Record<'user' | 'feedback' | 'report', string>
+
+export interface NotionReport {
   id: string
-  name: 'Free' | 'Basic' | 'Pro'
-  expiresAt: Date
+  created_time: string
+  in_trash: boolean
+  parent: { data_source_id?: string }
+  properties: {
+    Scale: { type: 'select'; select: { name: ScaleName } }
+    User: { type: 'relation'; relation: { id: string }[] }
+  }
 }
 
-export interface Report {
-  id: string
-  scale: ScaleName
-  status: 'Draft' | 'Complete'
-  data: object
-  value: object
-  patientId: string | null
-  createdAt: Date | null
-  modifiedAt: Date | null
-}
-
-export interface Preference {
-  colorMode: 'light' | 'dark'
-  payment: 'upi'
-}
-
-/* Server Only */
-export const resourceTypes = ['user', 'feedback', 'subscription', 'transaction', 'report'] as const
-
-export type ResourceType = (typeof resourceTypes)[number]
-
-export type NotionDB = { [K in ResourceType]: string }
-
-type NotionImage =
-  | {
-      type: 'file'
-      file: {
-        url: string
-        expiry_time: string
-      }
-    }
-  | {
-      type: 'external'
-      external: {
-        url: string
-      }
-    }
-  | null
+type NotionImage = { type: 'file'; file: { url: string; expiry_time: string } } | { type: 'external'; external: { url: string } } | null
 
 export interface NotionUser {
   id: string
   created_time: string
   last_edited_time: string
   cover: NotionImage
-  icon: NotionImage
   properties: {
-    Name: {
-      type: 'title'
-      title: { plain_text: string }[]
-    }
-
-    Status: {
-      type: 'status'
-      status: {
-        name: 'Unfilled' | 'Filled' | 'Verified' | 'Active' | 'Inactive'
-      }
-    }
-    Gender: {
-      type: 'select'
-      select: {
-        name: 'Male' | 'Female' | 'Other'
-      }
-    }
-    DOB: {
-      type: 'date'
-      date: {
-        start: string
-      }
-    }
-    Email: {
-      type: 'email'
-      email: string
-    }
-    Phone: {
-      type: 'phone_number'
-      phone_number: string
-    }
+    Name: { type: 'title'; title: { plain_text: string }[] }
+    Status: { type: 'status'; status: { name: 'Unfilled' | 'Filled' | 'Verified' | 'Active' | 'Inactive' } }
+    Email: { type: 'email'; email: string }
+    DOB?: { type: 'date'; date: { start: string } | null }
+    Gender?: { type: 'select'; select: { name: string } | null }
+    Phone?: { type: 'phone_number'; phone_number: string | null }
   }
 }
+export interface ReportSummary {
+  id: string
+  scale: ScaleName
+  createdAt: string
+}
+
+export interface ReportPage {
+  reports: ReportSummary[]
+  nextCursor: string | null
+}
+
+export interface ReportDetail extends ReportSummary {
+  answered: number
+  scores: ScaleResult[]
+}
+
+export const reportListSchema = z.object({
+  q: z.string().max(100).default(''),
+  cursor: z.uuid('Unknown page').optional(),
+})

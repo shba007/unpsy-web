@@ -1,13 +1,28 @@
-version: '3.9'
 services:
   app:
-    image: ghcr.io/shba007/unpsy-web:latest
-    env_file:
-      - .env
+    image: ghcr.io/algostract/unpsy-web:latest
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL}
+      NUXT_APP_SECRET: ${NUXT_APP_SECRET}
+      NUXT_OAUTH_GOOGLE_CLIENT_ID: ${NUXT_OAUTH_GOOGLE_CLIENT_ID}
+      NUXT_OAUTH_GOOGLE_CLIENT_SECRET: ${NUXT_OAUTH_GOOGLE_CLIENT_SECRET}
+      NUXT_OAUTH_GOOGLE_REDIRECT_URL: ${NUXT_OAUTH_GOOGLE_REDIRECT_URL}
+      NOTION_API_KEY: ${NOTION_API_KEY}
+      NUXT_PRIVATE_NOTION_DB_ID: ${NUXT_PRIVATE_NOTION_DB_ID}
+      NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID: ${NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID}
     volumes:
-      - unpsy_static:/app/static
+      - unpsy_data:/app/static
+    expose:
+      - 3000
+    healthcheck:
+      test: ['CMD', 'bun', '-e', "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     networks:
-      - internal
+      - front-tier
     deploy:
       replicas: 1
       restart_policy:
@@ -15,7 +30,7 @@ services:
         max_attempts: 3
 
 volumes:
-  unpsy_static:
+  unpsy_data:
     driver: local
     driver_opts:
       type: none
@@ -23,5 +38,5 @@ volumes:
       device: /root/unpsy/static
 
 networks:
-  internal:
+  front-tier:
     driver: overlay

@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get User Profile
+method: GET
+url: '{{base_url}}/api/user'
+headers:
+  - key: Accept
+    value: application/json
+order: 6000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200, or 401 without a session", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401]);
+      });

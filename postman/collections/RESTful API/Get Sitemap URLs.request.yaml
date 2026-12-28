@@ -1,0 +1,18 @@
+$kind: http-request
+name: Get Sitemap URLs
+method: GET
+url: '{{base_url}}/api/__sitemap__/urls'
+headers:
+  - key: Accept
+    value: application/json
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Returns a list", function () {
+        pm.expect(pm.response.json()).to.be.an("array");
+      });

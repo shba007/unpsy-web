@@ -1,0 +1,15 @@
+$kind: http-request
+name: Get Report
+method: GET
+url: '{{base_url}}/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11'
+headers:
+  - key: Accept
+    value: application/json
+order: 10000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200, 401 without a session, or 404", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401, 404]);
+      });

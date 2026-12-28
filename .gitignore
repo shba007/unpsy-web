@@ -18,10 +18,19 @@ logs
 .fleet
 .idea
 
-# Local env files
+# Env files
 .env
 .env.*
 !.env.example
 !.env.native
 
+# Database files
+*.db
+*.db-*
+
+# Postman Dataset Engine
+postman/datasets/**/.resources/**/*.db
+
+
+# Previous implementations, kept for reference
 temp

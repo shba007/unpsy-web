@@ -1,0 +1,7 @@
+name: Production
+values:
+  - key: base_url
+    value: https://unpsy.example.com
+    enabled: true
+    type: default
+    description: Cloud Docker deployment from docker-compose.prod.yml; replace the placeholder locally

@@ -1,23 +1,22 @@
 #!/usr/bin/env sh
 set -e
 
-# Get the list of staged files
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR | sed 's| |\\ |g')
-
-# If gitleaks is available, scan each staged file
-if command -v gitleaks >/dev/null 2>&1; then
-  for file in $STAGED_FILES; do
-    [ -f "$file" ] && gitleaks detect --source="$file" --no-git --no-banner --verbose
-  done
+if command -v betterleaks >/dev/null 2>&1; then
+  if [ -f .betterleaksignore ]; then
+    git diff --cached --no-ext-diff --binary |
+      betterleaks stdin --no-banner --git-diff --ignore-file .betterleaksignore
+  else
+    git diff --cached --no-ext-diff --binary |
+      betterleaks stdin --no-banner --git-diff
+  fi
 else
-  echo "⚠️ gitleaks not found; skipping secret scan"
+  echo "betterleaks not found; skipping secret scan"
 fi
 
-# Lint the staged files
-bun lint $STAGED_FILES
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR | sed 's| |\\ |g')
 
-# Format the staged files, ignoring unknown files
-bun format $STAGED_FILES --ignore-unknown
-
-# Update the index to mark the changes in the staged files
-git update-index --again
+if [ -n "$STAGED_FILES" ]; then
+  bun run lint
+  bun run format
+  git update-index --again
+fi

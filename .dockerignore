@@ -32,6 +32,14 @@ coverage
 # Env files
 .env*
 
+# Tauri files
+src-tauri
+
+# Database files
+*.db
+*.db-*
+
 # Docker files
 .dockerignore
 Dockerfile
+temp

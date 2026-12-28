@@ -1,0 +1,10 @@
+version: 1
+id: 464ab8c5-728e-488c-8e37-06d1f4a61299
+name: RESTful API
+slug: restful-api
+protocol: http
+port: 4500
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

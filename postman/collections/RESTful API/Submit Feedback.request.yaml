@@ -1,0 +1,27 @@
+$kind: http-request
+name: Submit Feedback
+method: POST
+url: '{{base_url}}/api/feedback'
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "helpful": true,
+      "accuracy": true,
+      "interested": false,
+      "recommend": true,
+      "suggestion": "Add a report history"
+    }
+order: 8000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200, or 401 without a session", function () {
+        pm.expect(pm.response.code).to.be.oneOf([200, 401]);
+      });

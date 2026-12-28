@@ -1,0 +1,18 @@
+$kind: http-request
+name: Get Health
+method: GET
+url: '{{base_url}}/api/health'
+headers:
+  - key: Accept
+    value: application/json
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Returns OK health payload", function () {
+        pm.expect(pm.response.json()).to.include.all.keys("status", "version", "buildTime", "node");
+      });

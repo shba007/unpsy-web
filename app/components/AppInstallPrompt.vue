@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import iconLogo from '~/assets/icons/logo.svg'
-
 const { $pwa } = useNuxtApp()
 const { proxy: gaProxy } = useScriptGoogleAnalytics()
 
@@ -11,9 +9,10 @@ function onInstall() {
 </script>
 
 <template>
-  <div v-if="$pwa?.showInstallPrompt && !$pwa?.offlineReady && !$pwa?.needRefresh" class="fixed -bottom-0.5 left-1/2 z-50 -translate-x-1/2" role="alert">
-    <button class="rounded-t-full bg-primary-500 px-2 pb-1 pt-2.5 transition-colors hover:bg-primary-400" @click="onInstall">
-      <img :src="iconLogo" alt="logo" :width="28" :height="28" class="brightness-0" />
+  <div v-if="$pwa?.showInstallPrompt && !$pwa?.offlineReady && !$pwa?.needRefresh" class="fixed bottom-20 right-4 z-50 md:bottom-4 print:hidden" role="alert">
+    <button type="button" class="btn-primary shadow-lg" @click="onInstall">
+      <img src="/logo.svg" alt="" width="20" height="20" class="brightness-0" />
+      <span>Install app</span>
     </button>
   </div>
 </template>

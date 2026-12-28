@@ -1,0 +1,36 @@
+$kind: http-example
+name: 400 Invalid Profile
+request:
+  method: POST
+  url: '{{base_url}}/api/user'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Alex Rivera",
+        "dob": "1998-05-14",
+        "gender": "male",
+        "phone": "+14155550198"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/user",
+        "statusCode": 400,
+        "statusMessage": "Bad Request",
+        "message": "name: Please enter your full name"
+      }
+order: 2000

@@ -1,0 +1,20 @@
+$kind: mcp-request
+name: List Tools
+transport: sse
+url: '{{base_url}}/mcp'
+order: 1000
+message: |-
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {}
+  }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Lists the scale tool", function () {
+        const names = (pm.response.result?.tools ?? []).map((tool) => tool.name);
+        pm.expect(names).to.include("list-scales");
+      });

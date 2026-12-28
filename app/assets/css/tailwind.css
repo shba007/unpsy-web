@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 0.0613 0.0706 0.0708;
+    --surface: 0.093 0.1055 0.1057;
+    --raised: 0.1256 0.1404 0.1407;
+    --line: 0.1741 0.1952 0.1956;
+    --ink: 0.9311 0.9406 0.959;
+    --muted: 0.6119 0.6456 0.7151;
+    --accent: 0.3648 0.6845 0.6534;
+    --accent-text: 0.6154 0.847 0.8289;
+    --accent-soft: 0.1146 0.1973 0.184;
+    --on-accent: 0.0613 0.0706 0.0708;
+    --success: 0.3693 0.7618 0.414;
+    --warning: 0.8846 0.7106 0.245;
+    --alert: 0.81 0.2118 0.2987;
+    --glass-field: 1 1 1;
+    --glass-panel: 0.116 0.1246 0.1248;
+    color-scheme: dark;
+  }
+
+  /* Reports are printed on white paper */
+  @media print {
+    :root {
+      --canvas: 1 1 1;
+      --surface: 1 1 1;
+      --raised: 1 1 1;
+      --line: 0.8 0.8 0.8;
+      --ink: 0.07 0.08 0.08;
+      --muted: 0.3 0.33 0.36;
+      color-scheme: light;
+    }
+  }
+
+  body {
+    @apply min-h-screen bg-canvas font-main text-ink antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 pb-12 md:px-12;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+  }
+
+  .btn-glass {
+    @apply btn bg-glass-field text-ink hover:bg-raised;
+  }
+
+  .tile {
+    @apply rounded-lg bg-surface;
+  }
+
+  .chip {
+    @apply inline-block rounded-full bg-raised px-4 py-1.5 text-sm;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-glass-field px-4 py-2 text-xs font-medium;
+  }
+
+  .field {
+    @apply h-11 w-full rounded-sm border border-line bg-raised px-4 text-base text-ink placeholder:text-muted focus:border-accent;
+  }
+}

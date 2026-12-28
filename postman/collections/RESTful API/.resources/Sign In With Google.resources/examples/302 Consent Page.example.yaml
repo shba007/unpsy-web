@@ -1,0 +1,15 @@
+$kind: http-example
+name: 302 Consent Page
+request:
+  method: GET
+  url: '{{base_url}}/auth/google'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: Location
+      value: https://accounts.google.com/o/oauth2/v2/auth?client_id=example-client-id
+order: 1000

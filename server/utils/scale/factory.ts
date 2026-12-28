@@ -12,16 +12,10 @@ class SingleScale {
     let totalFalseCount = 0
 
     responses.forEach((response) => {
-      // Answer index should be start with 1
       totalTrueCount += Number(this.trueIndices.includes(response.index) && response.value === true)
       totalFalseCount += Number(this.falseIndices.includes(response.index) && response.value === false)
-
-      /* if (this.falseIndices.includes(response.index)) {
-        console.log({ index: response.index, totalFalseCount });
-      } */
     })
 
-    // console.log({ totalTrueCount, totalFalseCount });
     return totalTrueCount + totalFalseCount
   }
 
@@ -30,7 +24,6 @@ class SingleScale {
   }
 }
 
-// TODO: Single Weighted scale
 class SingleWeightedScale {
   private subScales: {
     condition: boolean
@@ -48,7 +41,7 @@ class SingleWeightedScale {
         total +
         subScales.indexes.reduce(
           (total, index, indexIndex) =>
-            total + (typeof subScales.weight == 'number' ? subScales.weight : subScales.weight[indexIndex]) * Number(subScales.condition ? responses[index - 1].value : !responses[index - 1].value),
+            total + (typeof subScales.weight == 'number' ? subScales.weight : subScales.weight[indexIndex]!) * Number(subScales.condition ? responses[index - 1]!.value : !responses[index - 1]!.value),
           0
         ),
       0
@@ -78,19 +71,19 @@ class PairScale {
     let FFCount = 0
 
     this.TT.indices.forEach((index) => {
-      TTCount += Number(responses[index[0] - 1].value == true && responses[index[1] - 1].value == true) * this.TT.weight
+      TTCount += Number(responses[index[0]! - 1]!.value == true && responses[index[1]! - 1]!.value == true) * this.TT.weight
     })
 
     this.TF.indices.forEach((index) => {
-      TFCount += Number(responses[index[0] - 1].value == true && responses[index[1] - 1].value == false) * this.TF.weight
+      TFCount += Number(responses[index[0]! - 1]!.value == true && responses[index[1]! - 1]!.value == false) * this.TF.weight
     })
 
     this.FT.indices.forEach((index) => {
-      FTCount += Number(responses[index[0] - 1].value == false && responses[index[1] - 1].value == true) * this.FT.weight
+      FTCount += Number(responses[index[0]! - 1]!.value == false && responses[index[1]! - 1]!.value == true) * this.FT.weight
     })
 
     this.FF.indices.forEach((index) => {
-      FFCount += Number(responses[index[0] - 1].value == false && responses[index[1] - 1].value == false) * this.FF.weight
+      FFCount += Number(responses[index[0]! - 1]!.value == false && responses[index[1]! - 1]!.value == false) * this.FF.weight
     })
 
     return TTCount + TFCount + FTCount + FFCount + this.bias
@@ -152,15 +145,13 @@ class CountScale {
 
 class AverageScale {
   private indices: number[]
-  // private weight: number;
 
-  constructor(indices: number[], _weight: number) {
+  constructor(indices: number[]) {
     this.indices = indices
-    // this.weight = weight
   }
 
   score(responses: { index: number; value: number }[]): number {
-    return Math.round((this.indices.reduce((sum, index) => sum + responses[index - 1].value, 0) / this.indices.length) * 100) / 100
+    return Math.round((this.indices.reduce((sum, index) => sum + responses[index - 1]!.value, 0) / this.indices.length) * 100) / 100
   }
 }
 
@@ -172,7 +163,7 @@ class SumScale {
   }
 
   score(responses: { index: number; value: number }[]): number {
-    return this.indices.reduce((total, index) => total + responses[index - 1].value, 0)
+    return this.indices.reduce((total, index) => total + responses[index - 1]!.value, 0)
   }
 }
 

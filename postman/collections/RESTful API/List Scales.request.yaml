@@ -1,0 +1,20 @@
+$kind: http-request
+name: List Scales
+method: GET
+url: '{{base_url}}/api/scale'
+headers:
+  - key: Accept
+    value: application/json
+order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Lists every scale", function () {
+        const scales = pm.response.json();
+        pm.expect(scales).to.be.an("array").that.is.not.empty;
+        pm.expect(scales[0]).to.include.all.keys("name", "title", "type", "count", "options", "subScales");
+      });

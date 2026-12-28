@@ -1,0 +1,33 @@
+$kind: http-example
+name: 200 OK
+request:
+  method: POST
+  url: '{{base_url}}/api/feedback'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "helpful": true,
+        "accuracy": true,
+        "interested": false,
+        "recommend": true,
+        "suggestion": "Add a report history"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true
+      }
+order: 1000

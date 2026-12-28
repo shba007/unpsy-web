@@ -1,11 +1,6 @@
 import { CountScale, PairScale, AverageScale, SumScale, ShiftScale, SingleScale, SingleWeightedScale } from './factory'
 import { CompositeFunctions, Scales } from './type'
-
-// "JEPQ" | "DSMD"
-export type ScaleName = 'MACI' | 'MCMI-3' | 'TCI' | 'MPQ' | 'EPQ' | 'JTCI' | 'EPQ-R' | 'MMPI-RF' | 'SCL-90R' | 'DSMD-C' | 'DSMD-A'
-// | "DSMD-C"
-
-export type ScaleType = 'binary' | 'pentanary'
+import type { ScaleName } from '../../../shared/types'
 
 function BinaryCalculate(scale: ScaleName, data: { index: number; value: boolean }[]) {
   const result: { name: string; score: number }[] = []
@@ -55,8 +50,7 @@ function PentanaryCalculate(scale: ScaleName, data: { index: number; value: numb
 
     switch (SubScaleMeta.type) {
       case 'average':
-        if (typeof SubScaleMeta.weight === 'number') SubScale = new AverageScale(SubScaleMeta.items, SubScaleMeta.weight)
-        else SubScale = new AverageScale(SubScaleMeta.items, result.find((scale) => scale === SubScaleMeta.weight)?.score ?? 0)
+        SubScale = new AverageScale(SubScaleMeta.items)
         break
       case 'sum':
         SubScale = new SumScale(SubScaleMeta.items)
@@ -72,7 +66,7 @@ function PentanaryCalculate(scale: ScaleName, data: { index: number; value: numb
   }
 
   if (scale in CompositeFunctions) {
-    const composite = CompositeFunctions as Record<ScaleName, (result: { name: string; score: number }[]) => { name: string; score: number }[]>
+    const composite = CompositeFunctions as Partial<Record<ScaleName, (result: { name: string; score: number }[]) => { name: string; score: number }[]>>
     result.push(...composite[scale]!(result))
   }
   return result.reduce((a, v) => ({ ...a, [v.name]: v.score }), {})

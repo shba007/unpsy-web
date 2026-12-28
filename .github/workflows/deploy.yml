@@ -20,7 +20,6 @@ env:
   REPO: ${{ github.repository }}
   USERNAME: ${{ vars.USERNAME }}
   VERSION: ${{ github.ref_name }}
-  DATABASE_URL: ${{ vars.DATABASE_URL }}
 
 jobs:
   build-web:
@@ -34,23 +33,22 @@ jobs:
 
     steps:
       - name: 📥 Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: 🐋 Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: 🐋 Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: 🐋 Extract Docker metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: |
             ghcr.io/${{ env.REPO }}
-          # docker.io/${{ env.REPO }}
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -66,22 +64,15 @@ jobs:
           echo "version=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.version'] }}" >> $GITHUB_OUTPUT
 
       - name: 🐋 Log in to Github Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ env.USERNAME }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Log in to DockerHub
-      #   uses: docker/login-action@v3
-      #   with:
-      #     registry: docker.io
-      #     username: ${{ env.USERNAME }}
-      #     password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: ⚙️ Build and Upload to Registries
         id: push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -95,168 +86,158 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: 📝 Generate artifact attestation
-        uses: actions/attest-build-provenance@v1
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ghcr.io/${{ env.REPO }}
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: false
 
-  # deploy-web:
-  #   needs: build-web
-  #   runs-on: ubuntu-latest
+  build-desktop:
+    env:
+      PLATFORM_ENV: native
+      NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
 
-  #   steps:
-  #     - name: 🔀 Deploy to VPS
-  #       uses: appleboy/ssh-action@v1.1.0
-  #       with:
-  #         host: ${{ secrets.VPS_HOST }}
-  #         username: ${{ secrets.VPS_USERNAME }}
-  #         password: ${{ secrets.VPS_PASSWORD }}
-  #         script: |
-  #           cd ~/${{ env.REPO }}
-  #           curl -O https://raw.githubusercontent.com/${{ env.REPO }}/refs/heads/main/docker-compose.prod.yml
-  #           docker stack deploy --compose-file docker-compose.prod.yml modest-human-brands
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: 'macos-latest' # for Arm based macs (M1 and above).
+            args: '--target aarch64-apple-darwin'
 
-  # build-desktop:
-  #   env:
-  #     PLATFORM_ENV: native
-  #     NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          - platform: 'ubuntu-latest'
+            args: ''
 
-  #   strategy:
-  #     fail-fast: false
-  #     matrix:
-  #       include:
-  #         - platform: 'macos-latest' # for Arm based macs (M1 and above).
-  #           args: '--target aarch64-apple-darwin'
+          - platform: 'windows-latest'
+            args: ''
 
-  #         - platform: 'macos-latest' # for Intel based macs.
-  #           args: '--target x86_64-apple-darwin'
+    runs-on: ${{ matrix.platform }}
 
-  #         - platform: 'ubuntu-latest'
-  #           args: ''
+    steps:
+      - name: 📥 Checkout Repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-  #         - platform: 'windows-latest'
-  #           args: ''
+      - name: Install OS Dependencies (Ubuntu only)
+        if: matrix.platform == 'ubuntu-latest' # This must match the platform value defined above.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
-  #   runs-on: ${{ matrix.platform }}
+      - name: 🛠️ Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || '' }}
 
-  #   steps:
-  #     - name: 📥 Checkout Repo
-  #       uses: actions/checkout@v4
-  #       with:
-  #         fetch-depth: 0
+      - name: 🛠️ Setup Vite-Plus
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version: 'lts/*'
+          cache: true
 
-  #     - name: Install OS Dependencies (Ubuntu only)
-  #       if: matrix.platform == 'ubuntu-latest' # This must match the platform value defined above.
-  #       run: |
-  #         sudo apt-get update
-  #         sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: 🛠️ Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
-  #     - name: 🛠️ Setup Rust
-  #       uses: dtolnay/rust-toolchain@stable
-  #       with:
-  #         # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
-  #         targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - name: 📦 Install Dependencies
+        run: bun install --frozen-lockfile
 
-  #     - name: 🛠️ Setup Bun
-  #       uses: oven-sh/setup-bun@v2
-  #       with:
-  #         bun-version: latest
+      - name: ⚙️ Build and Upload Artifact
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          args: ${{ matrix.args }}
+          tagName: v__VERSION__
+          releaseName: 'v__VERSION__'
+          releaseDraft: false
+          prerelease: false
 
-  #     - name: 📦 Install Dependencies
-  #       run: bun install --frozen-lockfile
+  build-mobile:
+    env:
+      ANDROID_HOME:
+      PLATFORM_ENV: native
+      NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
 
-  #     - name: ⚙️ Build and Upload Artifact
-  #       uses: tauri-apps/tauri-action@v0
-  #       env:
-  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  #       with:
-  #         args: ${{ matrix.args }}
-  #         tagName: v__VERSION__ # the action automatically replaces \_\_VERSION\_\_ with the app version.
-  #         releaseName: 'v__VERSION__'
-  #         releaseDraft: true
-  #         prerelease: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: 'ubuntu-latest'
+            os: 'android'
 
-  # deploy-desktop:
-  #   needs: build-desktop
-  #   runs-on: ubuntu-latest
+    runs-on: ${{ matrix.platform }}
 
-  # build-mobile:
-  #   env:
-  #     ANDROID_HOME:
-  #     PLATFORM_ENV: native
-  #     NUXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: 📥 Checkout Repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-  #   strategy:
-  #     fail-fast: false
-  #     matrix:
-  #       include:
-  #         - platform: 'ubuntu-latest'
-  #           os: 'android'
+      - name: Install OS Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
-  #         # - platform: 'ubuntu-latest'
-  #         #   name: 'ios'
-  #         #   args: ''
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-  #   runs-on: ${{ matrix.platform }}
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
 
-  #   steps:
-  #     - name: 📥 Checkout Repo
-  #       uses: actions/checkout@v4
-  #       with:
-  #         fetch-depth: 0
+      - name: Setup Android NDK
+        run: |
+          sdkmanager "ndk;29.0.13846066"
+          echo "NDK_HOME=${{ env.ANDROID_HOME }}/ndk/29.0.13846066" >> $GITHUB_ENV
 
-  #     - name: Install OS Dependencies
-  #       run: |
-  #         sudo apt-get update
-  #         sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Setup Android Signing
+        run: |
+          cd src-tauri/gen/android
+          echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}" > keystore.properties
+          echo "password=${{ secrets.ANDROID_KEY_PASSWORD }}" >> keystore.properties
+          base64 -d <<< "${{ secrets.ANDROID_KEY_BASE64 }}" > ./release-keystore.jks
+          echo "storeFile=../release-keystore.jks" >> keystore.properties
 
-  #     - name: Setup Java
-  #       uses: actions/setup-java@v4
-  #       with:
-  #         distribution: 'temurin'
-  #         java-version: '17'
+      - name: 🛠️ Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
-  #     - name: Setup Android SDK
-  #       uses: android-actions/setup-android@v3
+      - name: 🛠️ Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
 
-  #     - name: Setup Android NDK
-  #       run: |
-  #         sdkmanager "ndk;27.0.11902837"
-  #         echo "NDK_HOME=${{ env.ANDROID_HOME }}/ndk/27.0.11902837" >> $GITHUB_ENV
+      - name: 🛠️ Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
-  #     - name: Setup Android Signing
-  #       run: |
-  #         cd src-tauri/gen/android
-  #         echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}" > keystore.properties
-  #         echo "password=${{ secrets.ANDROID_KEY_PASSWORD }}" >> keystore.properties
-  #         base64 -d <<< "${{ secrets.ANDROID_KEY_BASE64 }}" > ./upload-keystore.jks
-  #         echo "storeFile=../upload-keystore.jks" >> keystore.properties
+      - name: 📦 Install Dependencies
+        run: bun install --frozen-lockfile
 
-  #     - name: 🛠️ Setup Rust
-  #       uses: dtolnay/rust-toolchain@stable
-  #       with:
-  #         targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - name: ⚙️ Build Artifact
+        run: bun run tauri:build:mobile
 
-  #     - name: 🛠️ Setup Bun
-  #       uses: oven-sh/setup-bun@v2
-  #       with:
-  #         bun-version: latest
+      - name: ⚙️ Upload Artifact
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
+          asset_name: unpsy_${{ env.VERSION }}_arm64.apk
+          tag: ${{ env.VERSION }}
 
-  #     - name: 📦 Install Dependencies
-  #       run: bun install --frozen-lockfile
-
-  #     - name: ⚙️ Build Artifact
-  #       run: bun run tauri:build:mobile
-
-  #     - name: ⚙️ Upload Artifact
-  #       uses: svenstaro/upload-release-action@v2
-  #       with:
-  #         repo_token: ${{ secrets.GITHUB_TOKEN }}
-  #         file: src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
-  #         asset_name: modest-human-brands_${{ env.VERSION }}_arm64.apk
-  #         tag: ${{ env.VERSION }}
-
-  # deploy-mobile:
-  #   needs: build-mobile
-  #   runs-on: ubuntu-latest
+      - name: ⚙️ Upload Artifact
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: src-tauri/gen/android/app/build/outputs/bundle/universalRelease/app-universal-release.aab
+          asset_name: unpsy_${{ env.VERSION }}_arm64.aab
+          tag: ${{ env.VERSION }}

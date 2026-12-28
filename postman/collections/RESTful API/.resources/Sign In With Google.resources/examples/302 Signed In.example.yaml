@@ -1,0 +1,15 @@
+$kind: http-example
+name: 302 Signed In
+request:
+  method: GET
+  url: '{{base_url}}/auth/google'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: Location
+      value: /dashboard
+order: 2000

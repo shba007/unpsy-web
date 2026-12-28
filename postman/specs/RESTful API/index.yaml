@@ -1,0 +1,1018 @@
+openapi: 3.1.0
+info:
+  title: RESTful API
+  version: 0.7.12
+  description: HTTP routes served by Unpsy.
+  license:
+    name: LGPL-3.0-or-later
+    identifier: LGPL-3.0-or-later
+servers:
+  - url: http://localhost:3000
+    description: Development (bun run dev)
+  - url: http://localhost:4000
+    description: Stage (local Docker)
+tags:
+  - name: Health
+    description: Service status and build information.
+  - name: Sitemap
+    description: Dynamic sitemap entries.
+  - name: Auth
+    description: Google sign-in.
+  - name: Report
+    description: Saved scale reports.
+  - name: Scale
+    description: Scale catalogue and scoring.
+  - name: User
+    description: Profile of the signed-in user.
+  - name: Feedback
+    description: Feedback from the signed-in user.
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Get Health
+      description: Get Health.
+      tags:
+        - Health
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+                    version: 0.7.12
+                    buildTime: '2026-12-28T00:00:00.000Z'
+                    node: 32de3825e5f4
+  /api/__sitemap__/urls:
+    get:
+      operationId: getSitemapUrls
+      summary: Get Sitemap URLs
+      description: Get Sitemap URLs.
+      tags:
+        - Sitemap
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitemapUrls'
+              examples:
+                oK:
+                  summary: OK
+                  value: []
+  /auth/google:
+    get:
+      operationId: signInWithGoogle
+      summary: Sign In With Google
+      description: Sign In With Google.
+      tags:
+        - Auth
+      security: []
+      responses:
+        '302':
+          description: Redirect to Google, or back to the app after the callback.
+          headers:
+            Location:
+              schema: &ref_1
+                type: string
+              example: https://accounts.google.com/o/oauth2/v2/auth?client_id=example-client-id
+  /api/scale:
+    get:
+      operationId: listScales
+      summary: List Scales
+      description: List Scales.
+      tags:
+        - Scale
+      security: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalogue'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    - name: EPQ
+                      title: Eysenck Personality Questionnaire
+                      type: binary
+                      count: 101
+                      monthlyPrice: 20
+                      subScales:
+                        - psychoticism
+                        - neuroticism
+                        - extraversion
+                        - lie-scale
+                      options:
+                        - name: 'False'
+                          value: 0
+                        - name: 'True'
+                          value: 1
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 500
+                    statusMessage: Internal Server Error
+                    message: Scale catalogue is unavailable
+    post:
+      operationId: scoreScale
+      summary: Score Scale
+      description: Score Scale.
+      tags:
+        - Scale
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScaleSubmission'
+            examples:
+              scoreScale:
+                summary: Score Scale
+                value:
+                  scale: SCL-90R
+                  data:
+                    - index: 1
+                      value: 0
+                    - index: 2
+                      value: 0
+                    - index: 3
+                      value: 0
+                    - index: 4
+                      value: 0
+                    - index: 5
+                      value: 0
+                    - index: 6
+                      value: 0
+                    - index: 7
+                      value: 0
+                    - index: 8
+                      value: 0
+                    - index: 9
+                      value: 0
+                    - index: 10
+                      value: 0
+                    - index: 11
+                      value: 0
+                    - index: 12
+                      value: 0
+                    - index: 13
+                      value: 0
+                    - index: 14
+                      value: 0
+                    - index: 15
+                      value: 0
+                    - index: 16
+                      value: 0
+                    - index: 17
+                      value: 0
+                    - index: 18
+                      value: 0
+                    - index: 19
+                      value: 0
+                    - index: 20
+                      value: 0
+                    - index: 21
+                      value: 0
+                    - index: 22
+                      value: 0
+                    - index: 23
+                      value: 0
+                    - index: 24
+                      value: 0
+                    - index: 25
+                      value: 0
+                    - index: 26
+                      value: 0
+                    - index: 27
+                      value: 0
+                    - index: 28
+                      value: 0
+                    - index: 29
+                      value: 0
+                    - index: 30
+                      value: 0
+                    - index: 31
+                      value: 0
+                    - index: 32
+                      value: 0
+                    - index: 33
+                      value: 0
+                    - index: 34
+                      value: 0
+                    - index: 35
+                      value: 0
+                    - index: 36
+                      value: 0
+                    - index: 37
+                      value: 0
+                    - index: 38
+                      value: 0
+                    - index: 39
+                      value: 0
+                    - index: 40
+                      value: 0
+                    - index: 41
+                      value: 0
+                    - index: 42
+                      value: 0
+                    - index: 43
+                      value: 0
+                    - index: 44
+                      value: 0
+                    - index: 45
+                      value: 0
+                    - index: 46
+                      value: 0
+                    - index: 47
+                      value: 0
+                    - index: 48
+                      value: 0
+                    - index: 49
+                      value: 0
+                    - index: 50
+                      value: 0
+                    - index: 51
+                      value: 0
+                    - index: 52
+                      value: 0
+                    - index: 53
+                      value: 0
+                    - index: 54
+                      value: 0
+                    - index: 55
+                      value: 0
+                    - index: 56
+                      value: 0
+                    - index: 57
+                      value: 0
+                    - index: 58
+                      value: 0
+                    - index: 59
+                      value: 0
+                    - index: 60
+                      value: 0
+                    - index: 61
+                      value: 0
+                    - index: 62
+                      value: 0
+                    - index: 63
+                      value: 0
+                    - index: 64
+                      value: 0
+                    - index: 65
+                      value: 0
+                    - index: 66
+                      value: 0
+                    - index: 67
+                      value: 0
+                    - index: 68
+                      value: 0
+                    - index: 69
+                      value: 0
+                    - index: 70
+                      value: 0
+                    - index: 71
+                      value: 0
+                    - index: 72
+                      value: 0
+                    - index: 73
+                      value: 0
+                    - index: 74
+                      value: 0
+                    - index: 75
+                      value: 0
+                    - index: 76
+                      value: 0
+                    - index: 77
+                      value: 0
+                    - index: 78
+                      value: 0
+                    - index: 79
+                      value: 0
+                    - index: 80
+                      value: 0
+                    - index: 81
+                      value: 0
+                    - index: 82
+                      value: 0
+                    - index: 83
+                      value: 0
+                    - index: 84
+                      value: 0
+                    - index: 85
+                      value: 0
+                    - index: 86
+                      value: 0
+                    - index: 87
+                      value: 0
+                    - index: 88
+                      value: 0
+                    - index: 89
+                      value: 0
+                    - index: 90
+                      value: 0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScaleResults'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    - name: somatization
+                      value: 0
+                    - name: depression
+                      value: 0
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidSubmission:
+                  summary: Invalid Submission
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'scale: Unknown scale'
+                wrongResponseCount:
+                  summary: Wrong Response Count
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Expected 90 responses, received 1
+                invalidValue:
+                  summary: Invalid Value
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid value for item 1
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '402':
+          description: Payment Required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                inactiveAccount:
+                  summary: Inactive Account
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 402
+                    statusMessage: Inactive Account
+                    message: Inactive Account
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                scaleNotFound:
+                  summary: Scale Not Found
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 404
+                    statusMessage: Scale not found
+                    message: Scale not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/scale
+                    statusCode: 500
+                    statusMessage: Server Error
+                    message: Server Error
+  /api/user:
+    get:
+      operationId: getUserProfile
+      summary: Get User Profile
+      description: Get User Profile.
+      tags:
+        - User
+      security:
+        - session: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+              examples:
+                oK:
+                  summary: OK
+                  value: &ref_0
+                    name: Alex Rivera
+                    dob: '1998-05-14'
+                    gender: male
+                    phone: '+14155550198'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 500
+                    statusMessage: Server Error
+                    message: Server Error
+    post:
+      operationId: updateUserProfile
+      summary: Update User Profile
+      description: Update User Profile.
+      tags:
+        - User
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+            examples:
+              updateUserProfile:
+                summary: Update User Profile
+                value: *ref_0
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidProfile:
+                  summary: Invalid Profile
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'name: Please enter your full name'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 500
+                    statusMessage: Server Error
+                    message: Server Error
+  /api/feedback:
+    post:
+      operationId: submitFeedback
+      summary: Submit Feedback
+      description: Submit Feedback.
+      tags:
+        - Feedback
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Feedback'
+            examples:
+              submitFeedback:
+                summary: Submit Feedback
+                value:
+                  helpful: true
+                  accuracy: true
+                  interested: false
+                  recommend: true
+                  suggestion: Add a report history
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    success: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidFeedback:
+                  summary: Invalid Feedback
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/feedback
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'helpful: Invalid input: expected boolean, received undefined'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/feedback
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/feedback
+                    statusCode: 500
+                    statusMessage: Server Error
+                    message: Server Error
+  /api/report:
+    get:
+      operationId: listReports
+      summary: List Reports
+      description: Lists the signed-in user's saved reports, newest first, 20 per page.
+      tags:
+        - Report
+      security:
+        - session: []
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Part of a scale name.
+          schema:
+            type: string
+            maxLength: 100
+        - name: cursor
+          in: query
+          required: false
+          description: nextCursor of the previous page.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportPage'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    reports:
+                      - id: 2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                        scale: EPQ-R
+                        createdAt: '2026-12-24T08:50:00.000Z'
+                    nextCursor: null
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                badRequest:
+                  summary: Bad Request
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report?cursor=abc
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Unknown page
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report
+                    statusCode: 500
+                    statusMessage: Server Error
+                    message: Server Error
+  /api/report/{id}:
+    get:
+      operationId: getReport
+      summary: Get Report
+      description: Returns one saved report that belongs to the signed-in user.
+      tags:
+        - Report
+      security:
+        - session: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: 2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDetail'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    id: 2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    scale: EPQ-R
+                    createdAt: '2026-12-24T08:50:00.000Z'
+                    answered: 90
+                    scores:
+                      - name: psychoticism
+                        value: 12
+                      - name: lie-scale
+                        value: 11
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                notFound:
+                  summary: Not Found
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    statusCode: 404
+                    statusMessage: Report not found
+                    message: Report not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11
+                    statusCode: 500
+                    statusMessage: Report is incomplete
+                    message: Report is incomplete
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: nuxt-auth-session
+      description: Sealed session cookie set by Google sign-in.
+  schemas:
+    Health:
+      type: object
+      required:
+        - status
+        - version
+        - buildTime
+        - node
+      properties:
+        status: *ref_1
+        version: *ref_1
+        buildTime: *ref_1
+        node: *ref_1
+    SitemapUrls:
+      type: array
+      items:
+        type: object
+        required:
+          - loc
+          - _sitemap
+        properties:
+          loc: *ref_1
+          _sitemap: *ref_1
+    Catalogue:
+      type: array
+      items:
+        type: object
+        required:
+          - name
+          - title
+          - type
+          - count
+          - monthlyPrice
+          - subScales
+          - options
+        properties:
+          name: *ref_1
+          title: *ref_1
+          type:
+            type: string
+            enum:
+              - binary
+              - pentanary
+          count: &ref_2
+            type: integer
+          monthlyPrice: *ref_2
+          subScales:
+            type: array
+            items: *ref_1
+          options:
+            type: array
+            items:
+              type: object
+              required:
+                - name
+                - value
+              properties:
+                name: *ref_1
+                value: *ref_2
+    ScaleSubmission:
+      type: object
+      required:
+        - scale
+        - data
+      properties:
+        scale: *ref_1
+        data:
+          type: array
+          items:
+            type: object
+            required:
+              - index
+              - value
+            properties:
+              index: *ref_2
+              value: *ref_2
+          minItems: 1
+    ScaleResults:
+      type: array
+      items:
+        type: object
+        required:
+          - name
+          - value
+        properties:
+          name: *ref_1
+          value:
+            type: number
+    UserProfile:
+      type: object
+      required:
+        - name
+        - dob
+        - gender
+        - phone
+      properties:
+        name:
+          type: string
+          minLength: 2
+        dob: *ref_1
+        gender:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+        phone:
+          type: string
+          pattern: ^\+?\d{7,15}$
+    Status:
+      type: object
+      required:
+        - status
+      properties:
+        status: *ref_1
+    Feedback:
+      type: object
+      required:
+        - helpful
+        - accuracy
+        - interested
+        - recommend
+        - suggestion
+      properties:
+        helpful: &ref_3
+          type: boolean
+        accuracy: *ref_3
+        interested: *ref_3
+        recommend: *ref_3
+        suggestion:
+          type: string
+          maxLength: 2000
+    Success:
+      type: object
+      required:
+        - success
+      properties:
+        success: *ref_3
+    ReportPage:
+      type: object
+      required:
+        - reports
+        - nextCursor
+      properties:
+        reports:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - scale
+              - createdAt
+            properties:
+              id: &ref_0
+                type: string
+              scale: *ref_0
+              createdAt: &ref_1
+                type: string
+                format: date-time
+        nextCursor:
+          type:
+            - string
+            - 'null'
+    ReportDetail:
+      type: object
+      required:
+        - id
+        - scale
+        - createdAt
+        - answered
+        - scores
+      properties:
+        id: *ref_0
+        scale: *ref_0
+        createdAt: *ref_1
+        answered:
+          type: integer
+        scores:
+          $ref: '#/components/schemas/ScaleResults'
+    Error:
+      type: object
+      required:
+        - error
+        - url
+        - statusCode
+        - statusMessage
+        - message
+      properties:
+        error: *ref_3
+        url: *ref_1
+        statusCode: *ref_2
+        statusMessage: *ref_1
+        message: *ref_1

@@ -1,0 +1,25 @@
+$kind: http-example
+name: 500 Internal Server Error
+request:
+  method: GET
+  url: '{{base_url}}/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11'
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/report/2f1c9a4e-7b30-4d51-9c1e-6a0f4b8d2e11",
+        "statusCode": 500,
+        "statusMessage": "Report is incomplete",
+        "message": "Report is incomplete"
+      }
+order: 4000

@@ -1,0 +1,23 @@
+$kind: mcp-request
+name: Call Unknown Tool
+transport: sse
+url: '{{base_url}}/mcp'
+order: 4000
+message: |-
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+      "name": "unknown",
+      "arguments": {}
+    }
+  }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Reports a tool error", function () {
+        pm.expect(pm.response.result.isError).to.eql(true);
+        pm.expect(pm.response.result.content[0].text).to.include("Tool unknown not found");
+      });

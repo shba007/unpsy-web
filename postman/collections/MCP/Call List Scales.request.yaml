@@ -1,0 +1,24 @@
+$kind: mcp-request
+name: Call List Scales
+transport: sse
+url: '{{base_url}}/mcp'
+order: 2000
+message: |-
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "list-scales",
+      "arguments": {}
+    }
+  }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Lists the scales", function () {
+        pm.expect(pm.response.result.isError).to.not.eql(true);
+        const scales = JSON.parse(pm.response.result.content[0].text);
+        pm.expect(scales.map((scale) => scale.name)).to.include("EPQ");
+      });
